@@ -17,6 +17,9 @@ import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
  * and the navigation bar updates itself.
  */
+
+data class Song(val id: Int, val name: String, val artist: String)
+
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE1("Page 1", R.drawable.ic_home),
     PAGE2("Page 2", R.drawable.ic_email),
@@ -68,7 +71,7 @@ fun AppScaffold() {
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
                 Tab.PAGE1 -> Page1()
-                Tab.PAGE2 -> Page2()
+                Tab.PAGE2 -> SearchPage()
                 Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> Page4()
             }
