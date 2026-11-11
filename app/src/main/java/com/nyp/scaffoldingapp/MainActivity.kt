@@ -18,7 +18,7 @@ import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
  * and the navigation bar updates itself.
  */
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
-    PAGE1("Page 1", R.drawable.ic_home),
+    PAGE1("Homepage", R.drawable.ic_home),
     PAGE2("Page 2", R.drawable.ic_email),
     PAGE3("Page 3", R.drawable.ic_list),
     PAGE4("Page 4", R.drawable.ic_star)
@@ -67,7 +67,7 @@ fun AppScaffold() {
         // the navigation bar.
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
-                Tab.PAGE1 -> Page1()
+                Tab.PAGE1 -> HomePage()
                 Tab.PAGE2 -> Page2()
                 Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> MockScreen()
