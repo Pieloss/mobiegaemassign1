@@ -13,12 +13,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.Song
+import java.util.Locale
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 
 private val sampleSongs = listOf(
-    Song(1, "Song 1", "Artist 1"),
-    Song(2, "Song 2", "Artist 2"),
-    Song(3, "Song 3", "Artist 3")
+    Song(1, "Song 1", "Artist 1", 2.minutes + 15.seconds + 420.milliseconds),
+    Song(2, "Song 2", "Artist 2",3.minutes + 30.seconds + 900.milliseconds),
+    Song(3, "Song 3", "Artist 3",2.minutes + 45.seconds + 123.milliseconds)
 )
 
 class PlannerViewModel : ViewModel() {
@@ -84,6 +89,19 @@ private fun SongRow(song: Song, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+
+        Spacer(Modifier.weight(1f)) // Push the duration to the end of the row
+
+        // Duration
+        Text(text = formatDuration(song.duration))
     }
+}
+
+fun formatDuration(duration: Duration): String {
+    val minutes = duration.inWholeMinutes
+    val seconds = duration.inWholeSeconds % 60 // Modulo to get the remainder seconds
+
+    // Locale.US to make sure numbers are formatted using western digits
+    return String.format(Locale.US, "%02d:%02d", minutes, seconds)
 }
 
