@@ -26,13 +26,13 @@ private val sampleSongs = listOf(
     Song(3, "Song 3", "Artist 3",2.minutes + 45.seconds + 123.milliseconds)
 )
 
-class PlannerViewModel : ViewModel() {
+class SearchViewModel : ViewModel() {
     val songs = sampleSongs.toMutableStateList()
 }
 
 
 @Composable
-fun SearchPage(modifier: Modifier = Modifier, vm: PlannerViewModel = viewModel()) {
+fun SearchPage(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel()) {
     Column(modifier
         .fillMaxSize()
         .padding(16.dp)) {
