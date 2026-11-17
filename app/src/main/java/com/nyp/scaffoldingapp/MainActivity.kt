@@ -19,11 +19,29 @@ import kotlin.time.Duration
  * and the navigation bar updates itself.
  */
 
-data class Song(val id: Int, val name: String, val artist: String, val duration: Duration)
+data class Song(val id: Int, val name: String, val artist: String, val duration: Duration) {
+
+    // Function to determine if a search matches a song
+    fun doesMatchSearchQuery(query: String) : Boolean {
+
+        // Form the possible search combinations a song can have
+        val matchingCombinations = listOf(
+            "$name $artist", // With a space (e.g. song1 artist1)
+            "$name$artist", // With no space (e.g. song1artist1)
+            "$artist $name",
+            "$artist$name"
+        )
+
+        // Does the query match any combination specified above?
+        return matchingCombinations.any{
+            it.contains(query, ignoreCase = true) // ignoreCase means uppercase is treated same as lowercase
+        }
+    }
+}
 
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE1("Page 1", R.drawable.ic_home),
-    PAGE2("Page 2", R.drawable.ic_email),
+    PAGE2("Search", R.drawable.ic_search),
     PAGE3("Page 3", R.drawable.ic_list),
     PAGE4("Page 4", R.drawable.ic_star)
 }
