@@ -96,10 +96,20 @@ fun SearchPage(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
 
         Spacer(Modifier.height(12.dp))
 
-        // Song list
-        LazyColumn(Modifier.weight(1f)) {
-            items(vm.songsToShow, key = { it.id }) { song ->
-                SongRow(song)
+        if (vm.songsToShow.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("Nothing matches your search.")
+            }
+        }
+        else {
+            // Song list
+            LazyColumn(Modifier.weight(1f)) {
+                items(vm.songsToShow, key = { it.id }) { song ->
+                    SongRow(song)
+                }
             }
         }
     }
