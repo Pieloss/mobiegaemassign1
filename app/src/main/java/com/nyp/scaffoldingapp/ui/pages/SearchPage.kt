@@ -1,12 +1,13 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.toMutableStateList
 import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,36 +17,42 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.Song
+import com.nyp.scaffoldingapp.SongApi
+import com.nyp.scaffoldingapp.ui.UiState
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import java.util.Locale
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
-
-
-private val sampleSongs = listOf(
-    Song(1, "Song 1", "Artist 1", 2.minutes + 15.seconds + 420.milliseconds),
-    Song(2, "Song 2", "Artist 2", 3.minutes + 30.seconds + 900.milliseconds),
-    Song(3, "Song 3", "Artist 2", 2.minutes + 45.seconds + 123.milliseconds),
-    Song(4, "Song 4", "Artist 3", 3.minutes + 12.seconds + 550.milliseconds),
-    Song(5, "Song 5", "Artist 3", 4.minutes + 5.seconds + 80.milliseconds),
-    Song(6, "Song 6", "Artist 3", 2.minutes + 58.seconds + 740.milliseconds),
-    Song(7, "Song 7", "Artist 4", 3.minutes + 42.seconds + 210.milliseconds),
-    Song(8, "Song 8", "Artist 4", 5.minutes + 10.seconds + 990.milliseconds),
-    Song(9, "Song 9", "Artist 4", 3.minutes + 45.seconds + 600.milliseconds),
-    Song(10, "Song 10", "Artist 4", 2.minutes + 30.seconds + 810.milliseconds),
-    Song(11, "Song 11", "Artist 5", 4.minutes + 12.seconds + 450.milliseconds),
-    Song(12, "Song 12", "Artist 5", 3.minutes + 55.seconds + 300.milliseconds),
-    Song(13, "Song 13", "Artist 5", 2.minutes + 19.seconds + 950.milliseconds),
-    Song(14, "Song 14", "Artist 5", 3.minutes + 42.seconds + 150.milliseconds),
-    Song(15, "Song 15", "Artist 5", 1.minutes + 58.seconds + 620.milliseconds)
-)
 
 class SearchViewModel : ViewModel() {
-    private val songs = sampleSongs.toMutableStateList()
+
+    // Private and mutable inside; public and read-only outside.
+    private val _state = MutableStateFlow<UiState>(UiState.Loading)
+    val state: StateFlow<UiState> = _state
+
+    init { load() }
+
+    fun load() {
+        // launch a coroutine in viewModelScope
+        viewModelScope.launch {
+            // Set state to loading
+            _state.value = UiState.Loading
+            try {
+                // Try fetch songs
+                val songs = SongApi.fetchSongs()
+                _state.value = UiState.Ready(songs)
+            } catch (e: Exception) {
+                // Catch a failure, and set state to failed
+                _state.value = UiState.Failed("Could not reach the server.")
+            }
+        }
+    }
+
     var searchQuery by mutableStateOf("")
         private set // public get private set searchQuery
 
@@ -53,17 +60,22 @@ class SearchViewModel : ViewModel() {
         searchQuery = newQuery
     }
 
-    val songsToShow by derivedStateOf { // derivedStateOf triggers recomposition of ui only when the result actually changed
+    // derivedStateOf triggers recomposition of ui only when the result actually changed
+    val songsToShow by derivedStateOf {
 
-        // If user hasn't searched anything, show all songs
+        val currentState = state.value
+
+        // 1. If not in ready state, there are no songs to show (empty list)
+        // 1a. as? -> Try to convert current state to ready (if fail pass null to next step)
+        // 1b. ?.songs -> If current state IS ready (not null), try to get the songs from it
+        // 1c. ?: -> If final result is null (aka 1a or 1b failed), assign empty list to allSongs
+        val allSongs = (currentState as? UiState.Ready)?.songs ?: emptyList()
+
+        // 2. Filter based on search query
         if (searchQuery.isBlank()) {
-            songs
-        }
-        // Else filter to the ones that match query
-        else {
-            songs.filter {
-                it.doesMatchSearchQuery(searchQuery)
-            }
+            allSongs
+        } else {
+            allSongs.filter { it.doesMatchSearchQuery(searchQuery) }
         }
     }
 }
@@ -71,31 +83,55 @@ class SearchViewModel : ViewModel() {
 
 @Composable
 fun SearchPage(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel()) {
+    // Subscribe: whenever the ViewModel sets a new state, this screen recomposes.
+    val state by vm.state.collectAsState()
+
+    when (val current = state) {
+        is UiState.Loading -> Skeleton(vm)
+        is UiState.Ready -> SongContent(current.songs, vm)
+        is UiState.Failed -> ErrorMessage(current.message, onRetry = vm::load)
+    }
+}
+
+@Composable
+private fun Skeleton(vm: SearchViewModel, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxSize()
+                    .padding(16.dp)) {
+
+        SearchPageHeader()
+        Spacer(Modifier.height(12.dp))
+        SearchBar(vm)
+        Spacer(Modifier.height(12.dp))
+
+        // Grey boxes
+        LazyColumn(
+            userScrollEnabled = false,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(10) {
+                Box(
+                    Modifier
+                        .height(56.dp)
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SongContent(songs: List<Song>, vm: SearchViewModel, modifier: Modifier = Modifier) {
     Column(modifier
         .fillMaxSize()
         .padding(16.dp)) {
 
-        Text(text = "Search",  style = MaterialTheme.typography.headlineLarge)
-
+        SearchPageHeader()
+        Spacer(Modifier.height(12.dp))
+        SearchBar(vm)
         Spacer(Modifier.height(12.dp))
 
-        // Search bar
-        OutlinedTextField(
-            value = vm.searchQuery,
-            onValueChange = { vm.updateSearchQuery(it) },
-            placeholder = { Text("Search for songs") },
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_search),
-                    contentDescription = "Search Icon"
-                )
-            },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(Modifier.height(12.dp))
-
+        // If songs to show is empty, show text to let user know
         if (vm.songsToShow.isEmpty()) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -104,8 +140,8 @@ fun SearchPage(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
                 Text("Nothing matches your search.")
             }
         }
+        // Else show the list of songs
         else {
-            // Song list
             LazyColumn(Modifier.weight(1f)) {
                 items(vm.songsToShow, key = { it.id }) { song ->
                     SongRow(song)
@@ -113,6 +149,52 @@ fun SearchPage(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
             }
         }
     }
+}
+
+@Composable
+private fun ErrorMessage(message: String, onRetry: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // Show error message
+        Text(message, style = MaterialTheme.typography.bodyMedium)
+
+        Spacer(Modifier.height(20.dp))
+
+        // Button to retry loading
+        Button(
+            onClick = {
+                onRetry()
+            },
+            modifier = Modifier.fillMaxWidth(0.5f).height(56.dp)
+        ) {
+            Text("Retry")
+        }
+    }
+}
+
+@Composable
+private fun SearchPageHeader(modifier: Modifier = Modifier) {
+    Text(text = "Search",  style = MaterialTheme.typography.headlineLarge)
+}
+
+@Composable
+private fun SearchBar(vm: SearchViewModel, modifier: Modifier = Modifier) {
+    OutlinedTextField(
+        value = vm.searchQuery,
+        onValueChange = { vm.updateSearchQuery(it) },
+        placeholder = { Text("Search for songs") },
+        leadingIcon = {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_search),
+                contentDescription = "Search Icon"
+            )
+        },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth()
+    )
 }
 
 @Composable
