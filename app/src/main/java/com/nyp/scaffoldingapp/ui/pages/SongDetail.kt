@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,10 +60,23 @@ class SongDetailViewModel : ViewModel() {
     fun togglePauseButtonStatus() {
         isPlaying = !isPlaying
     }
+
+    var currentSongId by mutableIntStateOf(-1)
+        private set
+
+    fun SetCurrentSongId(newId: Int) {
+        currentSongId = newId
+    }
 }
 
 @Composable
 fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, onBack: () -> Unit, vm: SongDetailViewModel = viewModel()) {
+    // If it's a different song, reset the slider
+    if (songId != vm.currentSongId) {
+        vm.updateSliderPosition(0.0f)
+        vm.SetCurrentSongId(songId)
+    }
+
     if (songId== -1) {
         NoSongMessage("No song currently selected.")
     }
