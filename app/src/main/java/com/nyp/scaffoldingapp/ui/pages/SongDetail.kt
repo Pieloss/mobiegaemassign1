@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -13,15 +14,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -35,13 +34,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.Song
 import com.nyp.scaffoldingapp.SongStore
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import java.util.Locale
 import kotlin.time.Duration
 
@@ -105,9 +104,11 @@ fun ShowSongDetails(song: Song, modifier: Modifier = Modifier, vm: SongDetailVie
         ) {
             Button(
                 onClick = { },
+                shape = CircleShape,
+                contentPadding = PaddingValues(0.dp),
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .fillMaxHeight(0.8f)
+                    .fillMaxHeight()
             ) {
                 Text(text = "<")
             }
@@ -216,16 +217,17 @@ fun ShowSongDetails(song: Song, modifier: Modifier = Modifier, vm: SongDetailVie
             Button(
                 onClick = { vm.togglePauseButtonStatus() },
                 shape = CircleShape,
-
+                contentPadding = PaddingValues(0.dp), // Remove padding to stop the icon from shrinking to fit with padding
                 modifier = Modifier
                     .align(Alignment.Center)
                     .fillMaxHeight()
             ) {
-                if (vm.isPlaying) {
-                    Text(text = "Yes")
-                } else {
-                    Text(text = "No")
-                }
+                Icon(
+                    painter = painterResource(
+                        id = if (vm.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+                    ),
+                    contentDescription = if (vm.isPlaying) "Pause Icon" else "Play Icon"
+                )
             }
         }
     }
