@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -102,15 +103,16 @@ fun ShowSongDetails(song: Song, modifier: Modifier = Modifier, vm: SongDetailVie
                 .fillMaxWidth()
                 .height(56.dp)
         ) {
-            Button(
+            IconButton(
                 onClick = { },
-                shape = CircleShape,
-                contentPadding = PaddingValues(0.dp),
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .fillMaxHeight()
             ) {
-                Text(text = "<")
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrowback),
+                    contentDescription = "Arrow Back Icon"
+                )
             }
 
             Text(
