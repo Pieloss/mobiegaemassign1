@@ -61,6 +61,7 @@ class MainActivity : ComponentActivity() {
 fun AppScaffold() {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    var selectedSong by rememberSaveable { mutableStateOf<Song?>(null) }
 
     Scaffold(
         bottomBar = {
@@ -90,8 +91,13 @@ fun AppScaffold() {
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
                 Tab.PAGE1 -> Page1()
-                Tab.PAGE2 -> SearchPage()
-                Tab.PAGE3 -> SongDetailPage()
+                Tab.PAGE2 -> SearchPage(
+                    onSongClick = {song ->
+                        selectedSong = song
+                        selectedTab = Tab.PAGE3
+                    }
+                )
+                Tab.PAGE3 -> SongDetailPage(song = selectedSong)
                 Tab.PAGE4 -> Page4()
             }
         }

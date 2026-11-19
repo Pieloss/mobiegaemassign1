@@ -82,13 +82,13 @@ class SearchViewModel : ViewModel() {
 
 
 @Composable
-fun SearchPage(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel()) {
+fun SearchPage(modifier: Modifier = Modifier, onSongClick: (Song) -> Unit = {}, vm: SearchViewModel = viewModel()) {
     // Subscribe: whenever the ViewModel sets a new state, this screen recomposes.
     val state by vm.state.collectAsState()
 
     when (val current = state) {
         is UiState.Loading -> Skeleton(vm)
-        is UiState.Ready -> SongContent(current.songs, vm)
+        is UiState.Ready -> SongContent(current.songs, onSongClick = onSongClick, vm = vm)
         is UiState.Failed -> ErrorMessage(current.message, onRetry = vm::load)
     }
 }
@@ -121,7 +121,7 @@ private fun Skeleton(vm: SearchViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SongContent(songs: List<Song>, vm: SearchViewModel, modifier: Modifier = Modifier) {
+private fun SongContent(songs: List<Song>, vm: SearchViewModel, onSongClick: (Song) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier
         .fillMaxSize()
         .padding(16.dp)) {
@@ -144,7 +144,7 @@ private fun SongContent(songs: List<Song>, vm: SearchViewModel, modifier: Modifi
         else {
             LazyColumn(Modifier.weight(1f)) {
                 items(vm.songsToShow, key = { it.id }) { song ->
-                    SongRow(song)
+                    SongRow(song, onSongClick)
                 }
             }
         }
@@ -198,12 +198,12 @@ private fun SearchBar(vm: SearchViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SongRow(song: Song, modifier: Modifier = Modifier) {
+private fun SongRow(song: Song, onSongClick: (Song) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp)
-            .clickable {  },
+            .clickable { onSongClick(song) },
         verticalAlignment = Alignment.CenterVertically
     ) {
 
