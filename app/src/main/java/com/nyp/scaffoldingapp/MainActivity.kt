@@ -91,7 +91,7 @@ fun AppScaffold() {
             when (selectedTab) {
                 Tab.PAGE1 -> Page1()
                 Tab.PAGE2 -> SearchPage()
-                Tab.PAGE3 -> Page3()
+                Tab.PAGE3 -> SongDetailPage()
                 Tab.PAGE4 -> Page4()
             }
         }
