@@ -62,7 +62,7 @@ class SongDetailViewModel : ViewModel() {
 }
 
 @Composable
-fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, vm: SongDetailViewModel = viewModel()) {
+fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, onBack: () -> Unit, vm: SongDetailViewModel = viewModel()) {
     if (songId== -1) {
         NoSongMessage("No song currently selected.")
     }
@@ -73,7 +73,7 @@ fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, vm: SongDetailVie
             NoSongMessage("Unable to show song details")
         }
         else {
-            ShowSongDetails(song, vm = vm)
+            ShowSongDetails(song, onBack, vm = vm)
         }
     }
 }
@@ -91,7 +91,7 @@ fun NoSongMessage(message: String, modifier: Modifier = Modifier) {
 
 @OptIn(ExperimentalMaterial3Api::class) // To get rid of the warning when modifying thumb parameter in the slider
 @Composable
-fun ShowSongDetails(song: Song, modifier: Modifier = Modifier, vm: SongDetailViewModel) {
+fun ShowSongDetails(song: Song, onBack: () -> Unit, modifier: Modifier = Modifier, vm: SongDetailViewModel) {
     Column(modifier = modifier
         .fillMaxSize()
         .verticalScroll(rememberScrollState())
@@ -104,7 +104,7 @@ fun ShowSongDetails(song: Song, modifier: Modifier = Modifier, vm: SongDetailVie
                 .height(56.dp)
         ) {
             IconButton(
-                onClick = { },
+                onClick = { onBack() },
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .fillMaxHeight()

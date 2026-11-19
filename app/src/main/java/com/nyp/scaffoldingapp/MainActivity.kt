@@ -107,7 +107,9 @@ fun AppScaffold() {
                         selectedTab = Tab.PAGE3
                     }
                 )
-                Tab.PAGE3 -> SongDetailPage(songId = selectedSongId)
+                Tab.PAGE3 -> SongDetailPage(songId = selectedSongId,
+                                            onBack = { selectedTab = Tab.PAGE2 } // Currently going back to search page only
+                )
                 Tab.PAGE4 -> Page4()
             }
         }
