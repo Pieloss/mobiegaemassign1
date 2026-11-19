@@ -1,17 +1,240 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.Song
+import com.nyp.scaffoldingapp.SongStore
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import java.util.Locale
+import kotlin.time.Duration
 
 class SongDetailViewModel : ViewModel() {
+    var sliderPosition by mutableFloatStateOf(0f)
+        private set
 
+    fun updateSliderPosition(newPosition: Float) {
+        sliderPosition = newPosition
+    }
+
+    var isPlaying by mutableStateOf(true)
+        private set
+
+    fun togglePauseButtonStatus() {
+        isPlaying = !isPlaying
+    }
 }
 
 @Composable
-fun SongDetailPage(modifier: Modifier = Modifier, song: Song?, vm: SearchViewModel = viewModel()) {
-    Text("hi the song passed is:$song")
+fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, vm: SongDetailViewModel = viewModel()) {
+    if (songId== -1) {
+        NoSongMessage("No song currently selected.")
+    }
+    else {
+        val song = SongStore.songs.find { it.id == songId } ?: Song.EMPTY
+
+        if (song.id == -1) {
+            NoSongMessage("Unable to show song details")
+        }
+        else {
+            ShowSongDetails(song, vm = vm)
+        }
+    }
+}
+
+@Composable
+fun NoSongMessage(message: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(text = message, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class) // To get rid of the warning when modifying thumb parameter in the slider
+@Composable
+fun ShowSongDetails(song: Song, modifier: Modifier = Modifier, vm: SongDetailViewModel) {
+    Column(modifier = modifier
+        .fillMaxSize()
+        .verticalScroll(rememberScrollState())
+        .padding(16.dp)) {
+
+        // Top bar
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+        ) {
+            Button(
+                onClick = { },
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .fillMaxHeight(0.8f)
+            ) {
+                Text(text = "<")
+            }
+
+            Text(
+                text = "Song Detail",
+                modifier = Modifier.align(Alignment.Center),
+                style = MaterialTheme.typography.headlineSmall
+            )
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        // Cover
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth().aspectRatio(1.0f),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Text(
+                    text = "cover?"
+                )
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Song name and artist
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.weight(1f)) {
+                // Song name
+                Text(
+                    text = song.name,
+                    style = MaterialTheme.typography.titleLarge
+                )
+                // Artist name
+                Text(
+                    text = song.artist,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        // Progress bar
+        Slider(
+            value = vm.sliderPosition,
+            onValueChange = { vm.updateSliderPosition(it) },
+            valueRange = 0f..1f,
+            // Change the draggable part to a circle
+            thumb = {
+                Box(
+                    modifier = Modifier
+                        .size(18.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+                )
+            },
+            track = { sliderState ->
+                SliderDefaults.Track(
+                    sliderState = sliderState,
+                    modifier = Modifier.height(6.dp), // Make the track thinner
+                    thumbTrackGapSize = 0.dp, // Remove the gap around the thumb
+                    drawStopIndicator = {} // Hide the stop indicator at the end of the bar
+                )
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        // Durations
+        val progress = vm.sliderPosition.coerceIn(0f, 1f).toDouble() // coerceIn to ensure the progress is between 0-1
+        val elapsedDuration: Duration = song.duration * progress
+        val remainingDuration: Duration = song.duration - elapsedDuration
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween // Elapsed is at the front, remaining at the back
+        ) {
+            // Elapsed duration
+            Text(
+                text = formatDuration(elapsedDuration),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            // Remaining duration
+            Text(
+                text = formatDuration(remainingDuration),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        // Pause button
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+        ) {
+            Button(
+                onClick = { vm.togglePauseButtonStatus() },
+                shape = CircleShape,
+
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxHeight()
+            ) {
+                if (vm.isPlaying) {
+                    Text(text = "Yes")
+                } else {
+                    Text(text = "No")
+                }
+            }
+        }
+    }
+}
+
+private fun formatDuration(duration: Duration): String {
+    val minutes = duration.inWholeMinutes
+    val seconds = duration.inWholeSeconds % 60 // Modulo to get the remainder seconds
+
+    // Locale.US to make sure numbers are formatted using western digits
+    return String.format(Locale.US, "%02d:%02d", minutes, seconds)
 }

@@ -37,6 +37,16 @@ data class Song(val id: Int, val name: String, val artist: String, val duration:
             it.contains(query, ignoreCase = true) // ignoreCase means uppercase is treated same as lowercase
         }
     }
+
+    // Works like a static member
+    companion object {
+        val EMPTY = Song(
+            id = -1,
+            name = "",
+            artist = "",
+            duration = Duration.ZERO
+        )
+    }
 }
 
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
@@ -61,7 +71,7 @@ class MainActivity : ComponentActivity() {
 fun AppScaffold() {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-    var selectedSong by rememberSaveable { mutableStateOf<Song?>(null) }
+    var selectedSongId by rememberSaveable { mutableIntStateOf(-1) }
 
     Scaffold(
         bottomBar = {
@@ -93,11 +103,11 @@ fun AppScaffold() {
                 Tab.PAGE1 -> Page1()
                 Tab.PAGE2 -> SearchPage(
                     onSongClick = {song ->
-                        selectedSong = song
+                        selectedSongId = song
                         selectedTab = Tab.PAGE3
                     }
                 )
-                Tab.PAGE3 -> SongDetailPage(song = selectedSong)
+                Tab.PAGE3 -> SongDetailPage(songId = selectedSongId)
                 Tab.PAGE4 -> Page4()
             }
         }

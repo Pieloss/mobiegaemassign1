@@ -22,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.Song
 import com.nyp.scaffoldingapp.SongApi
+import com.nyp.scaffoldingapp.SongStore
 import com.nyp.scaffoldingapp.ui.UiState
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,6 +46,7 @@ class SearchViewModel : ViewModel() {
             try {
                 // Try fetch songs
                 val songs = SongApi.fetchSongs()
+                SongStore.songs = songs
                 _state.value = UiState.Ready(songs)
             } catch (e: Exception) {
                 // Catch a failure, and set state to failed
@@ -82,7 +84,7 @@ class SearchViewModel : ViewModel() {
 
 
 @Composable
-fun SearchPage(modifier: Modifier = Modifier, onSongClick: (Song) -> Unit = {}, vm: SearchViewModel = viewModel()) {
+fun SearchPage(modifier: Modifier = Modifier, onSongClick: (Int) -> Unit = {}, vm: SearchViewModel = viewModel()) {
     // Subscribe: whenever the ViewModel sets a new state, this screen recomposes.
     val state by vm.state.collectAsState()
 
@@ -121,7 +123,7 @@ private fun Skeleton(vm: SearchViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SongContent(songs: List<Song>, vm: SearchViewModel, onSongClick: (Song) -> Unit, modifier: Modifier = Modifier) {
+private fun SongContent(songs: List<Song>, vm: SearchViewModel, onSongClick: (Int) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier
         .fillMaxSize()
         .padding(16.dp)) {
@@ -198,12 +200,12 @@ private fun SearchBar(vm: SearchViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SongRow(song: Song, onSongClick: (Song) -> Unit, modifier: Modifier = Modifier) {
+private fun SongRow(song: Song, onSongClick: (Int) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp)
-            .clickable { onSongClick(song) },
+            .clickable { onSongClick(song.id) },
         verticalAlignment = Alignment.CenterVertically
     ) {
 
@@ -243,7 +245,7 @@ private fun SongRow(song: Song, onSongClick: (Song) -> Unit, modifier: Modifier 
     }
 }
 
-fun formatDuration(duration: Duration): String {
+private fun formatDuration(duration: Duration): String {
     val minutes = duration.inWholeMinutes
     val seconds = duration.inWholeSeconds % 60 // Modulo to get the remainder seconds
 
