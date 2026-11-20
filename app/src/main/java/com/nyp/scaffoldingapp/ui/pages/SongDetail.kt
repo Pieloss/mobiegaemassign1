@@ -72,6 +72,13 @@ class SongDetailViewModel : ViewModel() {
         updatePlaybackTimer()
     }
 
+    var isScrubbing by mutableStateOf(false)
+        private set
+
+    fun toggleIsScrubbing(newFlag: Boolean) {
+        isScrubbing = newFlag
+    }
+
     var currentSongId by mutableIntStateOf(-1)
         private set
 
@@ -109,6 +116,8 @@ class SongDetailViewModel : ViewModel() {
 
             while (isActive && isPlaying) {
                 delay(tickMs.milliseconds) // Delay the coroutine
+                if (isScrubbing) continue
+
                 val totalMs = song.duration.inWholeMilliseconds // The total duration of the song in milliseconds
                 if (totalMs <= 0L) continue
 
@@ -236,7 +245,13 @@ fun ShowSongDetails(song: Song, onBack: () -> Unit, modifier: Modifier = Modifie
         // Progress bar
         Slider(
             value = vm.sliderPosition,
-            onValueChange = { vm.updateSliderPosition(it) },
+            onValueChange = {
+                vm.updateSliderPosition(it)
+                vm.toggleIsScrubbing(true)
+            },
+            onValueChangeFinished = {
+                vm.toggleIsScrubbing(false)
+            },
             valueRange = 0f..1f,
             // Change the draggable part to a circle
             thumb = {
