@@ -1,0 +1,284 @@
+{
+  "songs": [
+    {
+      "id": 1,
+      "name": "Velvet Static",
+      "artist": "Kairo Lane",
+      "durationMs": 135420,
+      "coverKey": "cover_4"
+    },
+    {
+      "id": 2,
+      "name": "Midnight Bus Stop",
+      "artist": "Sora & The Pines",
+      "durationMs": 210900,
+      "coverKey": "cover_1"
+    },
+    {
+      "id": 3,
+      "name": "Glass Rain",
+      "artist": "Sora & The Pines",
+      "durationMs": 165123,
+      "coverKey": "cover_7"
+    },
+    {
+      "id": 4,
+      "name": "A Super Long Song Title For The Sake Of Testing Overflow",
+      "artist": "Mina Park",
+      "durationMs": 192550,
+      "coverKey": "cover_2"
+    },
+    {
+      "id": 5,
+      "name": "Afterglow Echo",
+      "artist": "Mina Park",
+      "durationMs": 245080,
+      "coverKey": "cover_6"
+    },
+    {
+      "id": 6,
+      "name": "Silver Tides",
+      "artist": "Mina Park",
+      "durationMs": 178740,
+      "coverKey": "cover_3"
+    },
+    {
+      "id": 7,
+      "name": "Neon Harbor",
+      "artist": "A Super Long Artist Name For The Sake Of Testing Overflow",
+      "durationMs": 222210,
+      "coverKey": "cover_5"
+    },
+    {
+      "id": 8,
+      "name": "Fading Polaroid",
+      "artist": "Declan Reid",
+      "durationMs": 310990,
+      "coverKey": "cover_1"
+    },
+    {
+      "id": 9,
+      "name": "Quiet Rooftop",
+      "artist": "Declan Reid",
+      "durationMs": 225600,
+      "coverKey": "cover_7"
+    },
+    {
+      "id": 10,
+      "name": "Cedar Smoke",
+      "artist": "Declan Reid",
+      "durationMs": 150810,
+      "coverKey": "cover_4"
+    },
+    {
+      "id": 11,
+      "name": "Electric",
+      "artist": "Jules Mercer",
+      "durationMs": 252450,
+      "coverKey": "cover_2"
+    },
+    {
+      "id": 12,
+      "name": "Late Train Home",
+      "artist": "Jules Mercer",
+      "durationMs": 235300,
+      "coverKey": "cover_6"
+    },
+    {
+      "id": 13,
+      "name": "Cobalt Horizon",
+      "artist": "Jules Mercer",
+      "durationMs": 139950,
+      "coverKey": "cover_3"
+    },
+    {
+      "id": 14,
+      "name": "Warm Cassette",
+      "artist": "Jules Mercer",
+      "durationMs": 222150,
+      "coverKey": "cover_5"
+    },
+    {
+      "id": 15,
+      "name": "Subway Sparks",
+      "artist": "Jules Mercer",
+      "durationMs": 118620,
+      "coverKey": "cover_1"
+    },
+    {
+      "id": 16,
+      "name": "Morning Dew",
+      "artist": "Hana Sato",
+      "durationMs": 174320,
+      "coverKey": "cover_3"
+    },
+    {
+      "id": 17,
+      "name": "Driftwood Dreams",
+      "artist": "Hana Sato",
+      "durationMs": 204850,
+      "coverKey": "cover_6"
+    },
+    {
+      "id": 18,
+      "name": "Amber Streetlight",
+      "artist": "Owen Vance",
+      "durationMs": 158410,
+      "coverKey": "cover_2"
+    },
+    {
+      "id": 19,
+      "name": "Lost Compass",
+      "artist": "Owen Vance",
+      "durationMs": 268900,
+      "coverKey": "cover_5"
+    },
+    {
+      "id": 20,
+      "name": "Crystal Lake",
+      "artist": "Owen Vance",
+      "durationMs": 194120,
+      "coverKey": "cover_4"
+    },
+    {
+      "id": 21,
+      "name": "Distant Thunder",
+      "artist": "Tessa Lind",
+      "durationMs": 231640,
+      "coverKey": "cover_7"
+    },
+    {
+      "id": 22,
+      "name": "Solar Flare",
+      "artist": "Tessa Lind",
+      "durationMs": 147290,
+      "coverKey": "cover_1"
+    },
+    {
+      "id": 23,
+      "name": "Hollow",
+      "artist": "Tessa Lind",
+      "durationMs": 286400,
+      "coverKey": "cover_6"
+    },
+    {
+      "id": 24,
+      "name": "Pixel Heartbeat",
+      "artist": "Byte & Bloom",
+      "durationMs": 162780,
+      "coverKey": "cover_3"
+    },
+    {
+      "id": 25,
+      "name": "Low Battery",
+      "artist": "Byte & Bloom",
+      "durationMs": 189500,
+      "coverKey": "cover_2"
+    },
+    {
+      "id": 26,
+      "name": "Neon Arcade",
+      "artist": "Byte & Bloom",
+      "durationMs": 215330,
+      "coverKey": "cover_5"
+    },
+    {
+      "id": 27,
+      "name": "Winter Window",
+      "artist": "Clara Novak",
+      "durationMs": 242190,
+      "coverKey": "cover_4"
+    },
+    {
+      "id": 28,
+      "name": "Soft Footsteps",
+      "artist": "Clara Novak",
+      "durationMs": 153860,
+      "coverKey": "cover_7"
+    },
+    {
+      "id": 29,
+      "name": "Golden Hourglass",
+      "artist": "Clara Novak",
+      "durationMs": 201740,
+      "coverKey": "cover_1"
+    },
+    {
+      "id": 30,
+      "name": "Cloud Nine Drift",
+      "artist": "Mateo Cruz",
+      "durationMs": 176910,
+      "coverKey": "cover_2"
+    },
+    {
+      "id": 31,
+      "name": "Paper Airplane",
+      "artist": "Mateo Cruz",
+      "durationMs": 132480,
+      "coverKey": "cover_6"
+    },
+    {
+      "id": 32,
+      "name": "It's a Great Day",
+      "artist": "Mateo Cruz",
+      "durationMs": 259820,
+      "coverKey": "cover_3"
+    },
+    {
+      "id": 33,
+      "name": "Saltwater Breeze",
+      "artist": "Nadia Alverez",
+      "durationMs": 184600,
+      "coverKey": "cover_5"
+    },
+    {
+      "id": 34,
+      "name": "Starlight Motel",
+      "artist": "Nadia Alverez",
+      "durationMs": 227350,
+      "coverKey": "cover_4"
+    },
+    {
+      "id": 35,
+      "name": "Copper Penny",
+      "artist": "Nadia Alverez",
+      "durationMs": 144920,
+      "coverKey": "cover_7"
+    },
+    {
+      "id": 36,
+      "name": "Midnight Vinyl",
+      "artist": "Rory Callahan",
+      "durationMs": 273110,
+      "coverKey": "cover_1"
+    },
+    {
+      "id": 37,
+      "name": "Static & Snow",
+      "artist": "Rory Callahan",
+      "durationMs": 198470,
+      "coverKey": "cover_2"
+    },
+    {
+      "id": 38,
+      "name": "Sunlit Balcony",
+      "artist": "Rory Callahan",
+      "durationMs": 169050,
+      "coverKey": "cover_6"
+    },
+    {
+      "id": 39,
+      "name": "Silent Frequencies",
+      "artist": "The Night Shift",
+      "durationMs": 238760,
+      "coverKey": "cover_3"
+    },
+    {
+      "id": 40,
+      "name": "Last Encore",
+      "artist": "The Night Shift",
+      "durationMs": 294500,
+      "coverKey": "cover_5"
+    }
+  ]
+}
