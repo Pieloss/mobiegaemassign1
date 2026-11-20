@@ -40,26 +40,35 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.Song
 import com.nyp.scaffoldingapp.SongStore
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 class SongDetailViewModel : ViewModel() {
+    private var playbackJob: Job? = null // To track the coroutine for cancelling
+
     var sliderPosition by mutableFloatStateOf(0f)
         private set
 
     fun updateSliderPosition(newPosition: Float) {
-        sliderPosition = newPosition
+        sliderPosition = newPosition.coerceIn(0f, 1f)
     }
 
-    var isPlaying by mutableStateOf(true)
+    var isPlaying by mutableStateOf(false)
         private set
 
     fun togglePauseButtonStatus() {
         isPlaying = !isPlaying
+        updatePlaybackTimer()
     }
 
     var currentSongId by mutableIntStateOf(-1)
@@ -67,6 +76,9 @@ class SongDetailViewModel : ViewModel() {
 
     fun updateCurrentSongId(newId: Int) {
         currentSongId = newId
+        updateSliderPosition(0.0f)
+        if (newId != -1) isPlaying = true
+        updatePlaybackTimer()
     }
 
     // Duration calculations
@@ -85,13 +97,40 @@ class SongDetailViewModel : ViewModel() {
     val remainingDuration: Duration by derivedStateOf {
         song.duration - elapsedDuration
     }
+
+    private fun updatePlaybackTimer() {
+        playbackJob?.cancel() // Cancel the existing coroutine to make sure only one exists
+        if (!isPlaying || song == Song.EMPTY) return
+
+        // Launch a new coroutine inside viewModelScope
+        playbackJob = viewModelScope.launch {
+            val tickMs = 100L // L to mean it's a long data type
+
+            while (isActive && isPlaying) {
+                delay(tickMs.milliseconds) // The delay per tick
+                val totalMs = song.duration.inWholeMilliseconds // The total duration of the song in milliseconds
+                if (totalMs <= 0L) continue
+
+                val step = tickMs.toFloat() / totalMs.toFloat() // Fractional step
+                val next = sliderPosition + step // Add the step onto slider position to get the next
+
+                // If next slider position is out of bounds, reset it (song has ended)
+                if (next >= 1f) {
+                    sliderPosition = 0f
+                    isPlaying = false
+                }
+                else {
+                    sliderPosition = next
+                }
+            }
+        }
+    }
 }
 
 @Composable
 fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, onBack: () -> Unit, vm: SongDetailViewModel = viewModel()) {
-    // If it's a different song, reset the slider
+    // If it's a different song, update song id (and to reset slider)
     if (songId != vm.currentSongId) {
-        vm.updateSliderPosition(0.0f)
         vm.updateCurrentSongId(songId)
     }
 
