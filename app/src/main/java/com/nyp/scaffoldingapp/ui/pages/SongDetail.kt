@@ -1,5 +1,6 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,7 +108,7 @@ class SongDetailViewModel : ViewModel() {
             val tickMs = 100L // L to mean it's a long data type
 
             while (isActive && isPlaying) {
-                delay(tickMs.milliseconds) // The delay per tick
+                delay(tickMs.milliseconds) // Delay the coroutine
                 val totalMs = song.duration.inWholeMilliseconds // The total duration of the song in milliseconds
                 if (totalMs <= 0L) continue
 
@@ -205,8 +206,10 @@ fun ShowSongDetails(song: Song, onBack: () -> Unit, modifier: Modifier = Modifie
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Text(
-                    text = "cover?"
+                Image(
+                    painter = painterResource(id = song.coverImage),
+                    contentDescription = "${song.name} cover art",
+                    modifier = Modifier.fillMaxSize()
                 )
             }
         }

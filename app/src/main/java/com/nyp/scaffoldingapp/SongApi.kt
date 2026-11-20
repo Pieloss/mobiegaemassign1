@@ -1,5 +1,6 @@
 package com.nyp.scaffoldingapp
 
+import androidx.annotation.DrawableRes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -8,7 +9,7 @@ import java.net.URL
 import kotlin.time.Duration.Companion.milliseconds
 
 object SongApi {
-    private const val ENDPOINT = "https://yhfdn3.mockapi.dog/"
+    private const val ENDPOINT = "https://as9ej0.mockapi.dog/"
     private const val TIMEOUT_MS = 10_000
 
     // Main-safe: switches to the IO thread itself, so it can be called from anywhere.
@@ -49,12 +50,26 @@ object SongApi {
                     id = item.getInt("id"),
                     name = item.getString("name"),
                     artist = item.getString("artist"),
-                    duration = item.getLong("durationMs").milliseconds
+                    duration = item.getLong("durationMs").milliseconds,
+                    coverImage = coverResForKey(item.getString("coverKey"))
                 )
             )
         }
 
         // 4. Return the list
         return songList
+    }
+
+    // Helper to map the key to its cover image
+    @DrawableRes
+    fun coverResForKey(key: String?): Int = when (key) { // when key is sort of like a switch statement
+        "cover_1" -> R.drawable.cover_1
+        "cover_2" -> R.drawable.cover_2
+        "cover_3" -> R.drawable.cover_3
+        "cover_4" -> R.drawable.cover_4
+        "cover_5" -> R.drawable.cover_5
+        "cover_6" -> R.drawable.cover_6
+        "cover_7" -> R.drawable.cover_7
+        else -> R.drawable.cover_1 // fallback
     }
 }

@@ -1,5 +1,6 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -46,7 +47,7 @@ class SearchViewModel : ViewModel() {
             try {
                 // Try fetch songs
                 val songs = SongApi.fetchSongs()
-                SongStore.songs = songs
+                SongStore.songs = songs // Store the songs so other scripts can also access (e.g. SongDetail)
                 _state.value = UiState.Ready(songs)
             } catch (e: Exception) {
                 // Catch a failure, and set state to failed
@@ -209,13 +210,15 @@ private fun SongRow(song: Song, onSongClick: (Int) -> Unit, modifier: Modifier =
         verticalAlignment = Alignment.CenterVertically
     ) {
 
-        // Placeholder for song cover (maybe)
+        // Song cover
         Surface(
             modifier = Modifier.size(56.dp),
             color = MaterialTheme.colorScheme.surfaceVariant
         ) {
-            Text(
-                text = "cover?"
+            Image(
+                painter = painterResource(id = song.coverImage),
+                contentDescription = "${song.name} cover art",
+                modifier = Modifier.fillMaxSize()
             )
         }
 
