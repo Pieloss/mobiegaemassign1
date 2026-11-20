@@ -28,6 +28,7 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -64,8 +65,25 @@ class SongDetailViewModel : ViewModel() {
     var currentSongId by mutableIntStateOf(-1)
         private set
 
-    fun SetCurrentSongId(newId: Int) {
+    fun updateCurrentSongId(newId: Int) {
         currentSongId = newId
+    }
+
+    // Duration calculations
+    val song: Song by derivedStateOf {
+        SongStore.songs.find { it.id == currentSongId } ?: Song.EMPTY
+    }
+
+    val progress: Double by derivedStateOf {
+        sliderPosition.coerceIn(0f, 1f).toDouble()
+    }
+
+    val elapsedDuration: Duration by derivedStateOf {
+        song.duration * progress
+    }
+
+    val remainingDuration: Duration by derivedStateOf {
+        song.duration - elapsedDuration
     }
 }
 
@@ -74,7 +92,7 @@ fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, onBack: () -> Uni
     // If it's a different song, reset the slider
     if (songId != vm.currentSongId) {
         vm.updateSliderPosition(0.0f)
-        vm.SetCurrentSongId(songId)
+        vm.updateCurrentSongId(songId)
     }
 
     if (songId== -1) {
@@ -198,25 +216,20 @@ fun ShowSongDetails(song: Song, onBack: () -> Unit, modifier: Modifier = Modifie
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Durations
-        val progress = vm.sliderPosition.coerceIn(0f, 1f).toDouble() // coerceIn to ensure the progress is between 0-1
-        val elapsedDuration: Duration = song.duration * progress
-        val remainingDuration: Duration = song.duration - elapsedDuration
-
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween // Elapsed is at the front, remaining at the back
         ) {
             // Elapsed duration
             Text(
-                text = formatDuration(elapsedDuration),
+                text = formatDuration(vm.elapsedDuration),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             // Remaining duration
             Text(
-                text = formatDuration(remainingDuration),
+                text = formatDuration(vm.remainingDuration),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
