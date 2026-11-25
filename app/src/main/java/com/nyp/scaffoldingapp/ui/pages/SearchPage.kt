@@ -29,7 +29,9 @@ import com.nyp.scaffoldingapp.ui.UiState
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.net.SocketTimeoutException
 import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 
 class SearchViewModel : ViewModel() {
@@ -50,9 +52,13 @@ class SearchViewModel : ViewModel() {
                 val songs = SongApi.fetchSongs()
                 SongStore.songs = songs // Store the songs so other scripts can also access (e.g. SongDetail)
                 _state.value = UiState.Ready(songs)
-            } catch (e: Exception) {
+            } catch (e: SocketTimeoutException) { // 1. Too slow
+                _state.value = UiState.Failed("The server took too long to answer. Try again.")
+            } catch (e: CancellationException) { // 2. the ViewModel is closing
+                throw e
+            } catch (e: Exception) { // 3. Everything else
                 // Catch a failure, and set state to failed
-                _state.value = UiState.Failed("Could not reach the server.")
+                _state.value = UiState.Failed("No connection. Check your network and try again.")
             }
         }
     }
