@@ -51,8 +51,10 @@ object SongApi {
                     name = item.getString("name"),
                     artist = item.getString("artist"),
                     duration = item.getLong("durationMs").milliseconds,
-                    coverImage = coverResForKey(item.getString("coverKey"))
+                    coverImage = coverResForKey(item.getString("coverKey")),
+                    audioKey = audioResForKey(item.getString("audioKey"))
                 )
+
             )
         }
 
@@ -71,5 +73,12 @@ object SongApi {
         "cover_6" -> R.drawable.cover_6
         "cover_7" -> R.drawable.cover_7
         else -> R.drawable.cover_1 // fallback
+    }
+
+    // Helper to map the key to its audio
+    @DrawableRes
+    fun audioResForKey(key: String?): Int = when (key) { // when key is sort of like a switch statement
+        "audio_1" -> R.raw.audio_1
+        else -> R.raw.audio_1 // fallback
     }
 }

@@ -2,7 +2,7 @@ package com.nyp.scaffoldingapp
 
 import kotlin.time.Duration
 
-data class Song(val id: Int, val name: String, val artist: String, val duration: Duration, val coverImage: Int) {
+data class Song(val id: Int, val name: String, val artist: String, val duration: Duration, val coverImage: Int, val audioKey: Int) {
 
     // Function to determine if a search matches a song
     fun doesMatchSearchQuery(query: String) : Boolean {
@@ -28,7 +28,8 @@ data class Song(val id: Int, val name: String, val artist: String, val duration:
             name = "",
             artist = "",
             duration = Duration.ZERO,
-            coverImage = -1
+            coverImage = -1,
+            audioKey = -1
         )
     }
 }
