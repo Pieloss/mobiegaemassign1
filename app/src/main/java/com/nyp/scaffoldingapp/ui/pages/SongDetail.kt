@@ -73,6 +73,8 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
 
     fun togglePauseButtonStatus() {
         isPlaying = !isPlaying
+        if (isPlaying) mediaPlayer?.start() // Resume
+        else mediaPlayer?.pause() // Pause
         updatePlaybackTimer()
     }
 
