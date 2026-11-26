@@ -1,5 +1,7 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import android.app.Application
+import android.media.MediaPlayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -54,7 +57,8 @@ import java.util.Locale
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
-class SongDetailViewModel : ViewModel() {
+// Using AndroidViewModel because context is needed for the media player
+class SongDetailViewModel(application: Application) : AndroidViewModel(application) {
     private var playbackJob: Job? = null // To track the coroutine for cancelling
 
     var sliderPosition by mutableFloatStateOf(0f)
@@ -85,7 +89,7 @@ class SongDetailViewModel : ViewModel() {
     fun updateCurrentSongId(newId: Int) {
         currentSongId = newId
         updateSliderPosition(0.0f)
-        if (newId != -1) isPlaying = true
+        loadAudioForSong(song)
         updatePlaybackTimer()
     }
 
@@ -106,34 +110,58 @@ class SongDetailViewModel : ViewModel() {
         song.duration - elapsedDuration
     }
 
-    private fun updatePlaybackTimer() {
-        playbackJob?.cancel() // Cancel the existing coroutine to make sure only one exists
-        if (!isPlaying || song == Song.EMPTY) return
+    private var elapsedMs = 0L // Elapsed for the raw audio
+    private var mediaPlayer : MediaPlayer? = null
 
-        // Launch a new coroutine inside viewModelScope
+    private fun updatePlaybackTimer() {
+        playbackJob?.cancel()
+        val totalMs = song.duration.inWholeMilliseconds
+        if (!isPlaying || song == Song.EMPTY || totalMs <= 0L) return
+
         playbackJob = viewModelScope.launch {
-            val tickMs = 100L // L to mean it's a long data type
+            val tickMs = 100L
 
             while (isActive && isPlaying) {
-                delay(tickMs.milliseconds) // Delay the coroutine
+                delay(tickMs.milliseconds) // The slider bar updates every delay
                 if (isScrubbing) continue
 
-                val totalMs = song.duration.inWholeMilliseconds // The total duration of the song in milliseconds
-                if (totalMs <= 0L) continue
+                // If the media player is playing, increment elapsed
+                if (mediaPlayer?.isPlaying == true) {
+                    elapsedMs += tickMs
+                }
 
-                val step = tickMs.toFloat() / totalMs.toFloat() // Fractional step
-                val next = sliderPosition + step // Add the step onto slider position to get the next
-
-                // If next slider position is out of bounds, reset it (song has ended)
-                if (next >= 1f) {
-                    sliderPosition = 0f
+                // If the audio elapsed time has reached the song's duration, song has ended
+                if (elapsedMs >= totalMs) {
+                    elapsedMs = 0L
+                    updateSliderPosition(0.0f)
                     isPlaying = false
+                    break
                 }
-                else {
-                    sliderPosition = next
-                }
+
+                sliderPosition = (elapsedMs.toFloat() / totalMs.toFloat()).coerceIn(0f, 1f) // Update slider
             }
         }
+    }
+
+    fun loadAudioForSong(song: Song) {
+        isPlaying = false
+        mediaPlayer?.stop()
+        mediaPlayer?.release()
+
+        val context = getApplication<Application>().applicationContext
+        val player = MediaPlayer.create(context, song.audioKey) ?: return // Return if player is null
+
+        // If audio has finished but specified song duration hasn't ended, play the audio again (like looping)
+        player.setOnCompletionListener { mp ->
+            if (isPlaying && elapsedMs < song.duration.inWholeMilliseconds) {
+                mp.seekTo(0)
+                mp.start()
+            }
+        }
+
+        mediaPlayer = player // Save the player
+        player.start() // Start player
+        isPlaying = true
     }
 }
 
