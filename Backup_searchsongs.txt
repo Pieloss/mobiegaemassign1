@@ -4,7 +4,7 @@
       "id": 1,
       "name": "Background Music",
       "artist": "Dmitrii Spis",
-      "durationMs": 135420,
+      "durationMs": 120000,
       "coverKey": "cover_4",
       "audioKey": "audio_1"
     },
