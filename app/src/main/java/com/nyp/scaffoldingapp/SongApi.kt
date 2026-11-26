@@ -79,6 +79,12 @@ object SongApi {
     @DrawableRes
     fun audioResForKey(key: String?): Int = when (key) { // when key is sort of like a switch statement
         "audio_1" -> R.raw.audio_1
+        "audio_2" -> R.raw.audio_2
+        "audio_3" -> R.raw.audio_3
+        "audio_4" -> R.raw.audio_4
+        "audio_5" -> R.raw.audio_5
+        "audio_6" -> R.raw.audio_6
+        "audio_7" -> R.raw.audio_7
         else -> R.raw.audio_1 // fallback
     }
 }
