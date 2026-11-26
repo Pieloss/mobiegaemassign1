@@ -155,9 +155,12 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun loadAudioForSong(song: Song) {
+        // Stop media player and reset variables
         isPlaying = false
         mediaPlayer?.stop()
         mediaPlayer?.release()
+        elapsedMs = 0L
+        updateSliderPosition(0.0f)
 
         val context = getApplication<Application>().applicationContext
         val player = MediaPlayer.create(context, song.audioKey) ?: return // Return if player is null
