@@ -83,6 +83,9 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
 
     fun toggleIsScrubbing(newFlag: Boolean) {
         isScrubbing = newFlag
+
+        if (isScrubbing) mediaPlayer?.pause() // Scrubbing
+        else if (isPlaying) mediaPlayer?.start() // No longer scrubbing AND is playing
     }
 
     var currentSongId by mutableIntStateOf(-1)
@@ -112,7 +115,7 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
         song.duration - elapsedDuration
     }
 
-    private var elapsedMs = 0L // Elapsed for the raw audio
+    private var elapsedMs = 0L // For the song duration
     private var mediaPlayer : MediaPlayer? = null
 
     private fun updatePlaybackTimer() {
@@ -132,17 +135,23 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
                     elapsedMs += tickMs
                 }
 
-                // If the audio elapsed time has reached the song's duration, song has ended
+                // If the elapsed time has reached the song's duration, song has ended
                 if (elapsedMs >= totalMs) {
-                    elapsedMs = 0L
-                    updateSliderPosition(0.0f)
-                    isPlaying = false
+                    endSong()
                     break
                 }
 
                 sliderPosition = (elapsedMs.toFloat() / totalMs.toFloat()).coerceIn(0f, 1f) // Update slider
             }
         }
+    }
+
+    private fun endSong() {
+        isPlaying = false
+        mediaPlayer?.pause()
+        mediaPlayer?.seekTo(0)
+        elapsedMs = 0L
+        updateSliderPosition(0.0f)
     }
 
     fun loadAudioForSong(song: Song) {
@@ -164,6 +173,40 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
         mediaPlayer = player // Save the player
         player.start() // Start player
         isPlaying = true
+    }
+
+    fun seekAudioTo(newSliderPosition: Float) {
+        // Get the total song duration
+        val totalSongMs = song.duration.inWholeMilliseconds
+        if (song == Song.EMPTY || totalSongMs <= 0L) return
+
+        val clampedPos = newSliderPosition.coerceIn(0f, 1f) // Clamp new slider position
+        val targetElapsedMs = (clampedPos * totalSongMs).toLong() // Of the song duration
+        elapsedMs = targetElapsedMs
+
+        val player = mediaPlayer ?: return // Return if player is null
+
+        // Get the current duration of the player
+        val audioDurationMs = try {
+            player.duration
+        } catch (_: IllegalStateException) {
+            -1 // Fallback value
+        }
+
+        // Calculate the ms to seek to
+        val seekMs = if (audioDurationMs > 0) {
+            // Modulo to get the remainder, which is the ms to seek to
+            // E.g. if song duration is 100s and raw audio is only 50s long, scrubbing to 60s gives 10s as a remainder (60 % 50)
+            // Which means the player should seek to 10s into the next loop of the song
+            (targetElapsedMs % audioDurationMs.toLong()).toInt()
+        } else {
+            -1
+        }
+
+        // Seek to if seekMs is valid
+        if (seekMs >= 0) {
+            player.seekTo(seekMs)
+        }
     }
 }
 
@@ -281,6 +324,7 @@ fun ShowSongDetails(song: Song, onBack: () -> Unit, modifier: Modifier = Modifie
             },
             onValueChangeFinished = {
                 vm.toggleIsScrubbing(false)
+                vm.seekAudioTo(vm.sliderPosition)
             },
             valueRange = 0f..1f,
             // Change the draggable part to a circle
