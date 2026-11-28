@@ -41,6 +41,7 @@ class MainActivity : ComponentActivity() {
 fun AppScaffold() {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    var previousTab by rememberSaveable { mutableStateOf(Tab.PAGE1) } // To track the prev page for song detail's arrow back button
     var selectedSongId by rememberSaveable { mutableIntStateOf(-1) }
 
     Scaffold(
@@ -49,7 +50,11 @@ fun AppScaffold() {
                 Tab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
+                        onClick = {
+                            // Save the current selected tab if selected tab is not the same one
+                            if (tab != selectedTab) previousTab = selectedTab
+                            selectedTab = tab
+                        },
                         icon = {
                             // Icon() tints the image with the theme colour,
                             // which is what gives you selected / unselected
@@ -74,11 +79,12 @@ fun AppScaffold() {
                 Tab.PAGE2 -> SearchPage(
                     onSongClick = {songId ->
                         selectedSongId = songId
+                        previousTab = selectedTab // Save the previous tab (search page)
                         selectedTab = Tab.PAGE3
                     }
                 )
                 Tab.PAGE3 -> SongDetailPage(songId = selectedSongId,
-                                            onBack = { selectedTab = Tab.PAGE2 } // Currently going back to search page only
+                                            onBack = { selectedTab = previousTab } // Currently going back to search page only
                 )
                 Tab.PAGE4 -> Page4()
             }
