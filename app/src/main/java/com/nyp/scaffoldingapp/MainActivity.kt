@@ -22,7 +22,7 @@ import kotlin.time.Duration
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE1("Page 1", R.drawable.ic_home),
     PAGE2("Search", R.drawable.ic_search),
-    PAGE3("Page 3", R.drawable.ic_list),
+    PAGE3("Details", R.drawable.ic_musicnote),
     PAGE4("Page 4", R.drawable.ic_star)
 }
 
