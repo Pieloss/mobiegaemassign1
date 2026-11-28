@@ -273,7 +273,7 @@ fun ShowSongDetails(song: Song, onBack: () -> Unit, modifier: Modifier = Modifie
             }
 
             Text(
-                text = "Song Detail",
+                text = "Song Details",
                 modifier = Modifier.align(Alignment.Center),
                 style = MaterialTheme.typography.headlineSmall
             )
