@@ -17,16 +17,35 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyColumn
 
 @Composable
-fun HomePage(modifier: Modifier = Modifier)
-{
-    Column(modifier.fillMaxSize())
-    {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.background(Color.Gray).fillMaxWidth())
-        {
-            Text("Welcome To Poopify", style = MaterialTheme.typography.headlineMedium, color = Color.Green)
-            Spacer(Modifier.heightIn(12.dp))
+fun HomePage(modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxSize()) {
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.background(Color.Gray).fillMaxWidth()
+        ) {
+            Text(
+                "Welcome To Poopify",
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color.Green
+            )
+            Spacer(Modifier.height(12.dp))
         }
 
-        
+        FourQuadrants(Modifier.weight(1f))   // takes whatever height is left under the header
+    }
+}
+
+@Composable
+fun FourQuadrants(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.weight(1f)) {
+            Box(Modifier.weight(1f).fillMaxHeight().background(Color.Red))
+            Box(Modifier.weight(1f).fillMaxHeight().background(Color.Green))
+        }
+        Row(modifier = Modifier.weight(1f)) {
+            Box(Modifier.weight(1f).fillMaxHeight().background(Color.Blue))
+            Box(Modifier.weight(1f).fillMaxHeight().background(Color.Yellow))
+        }
     }
 }
