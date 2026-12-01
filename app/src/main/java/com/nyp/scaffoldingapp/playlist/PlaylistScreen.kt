@@ -1,5 +1,6 @@
 package com.nyp.scaffoldingapp.playlist
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,21 +15,57 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
+fun PlaylistHeader(songCount: Int, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().padding(bottom = 16.dp)) {
+        Text("Your Playlist", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "$songCount ${if (songCount == 1) "song" else "songs"}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
 fun PlaylistScreen(
     modifier: Modifier = Modifier,
     vm: PlaylistViewModel = viewModel()
 ) {
     val state by vm.state.collectAsState()
+    val song = vm.currentSong
 
-    when (val current = state) {
-        is PlaylistUiState.Loading -> LoadingSkeleton(modifier)
-        is PlaylistUiState.Ready -> SongList(current.songs, modifier)
-        is PlaylistUiState.Failed -> ErrorView(current.message, { vm.load() }, modifier)
+    BackHandler(enabled = song != null) {
+        vm.closeSong()
+    }
+
+    if (song != null) {
+        NowPlayingScreen(
+            song = song,
+            isPlaying = vm.isPlaying,
+            onTogglePlay = { vm.togglePlay() },
+            onNext = { vm.next() },
+            onPrevious = { vm.previous() },
+            modifier = modifier
+        )
+    } else {
+        when (val current = state) {
+            is PlaylistUiState.Loading -> LoadingSkeleton(modifier)
+            is PlaylistUiState.Ready -> SongList(
+                songs = current.songs,
+                onSongClick = { vm.openSong(it) },
+                modifier = modifier
+            )
+            is PlaylistUiState.Failed -> ErrorView(current.message, { vm.load() }, modifier)
+        }
     }
 }
 
 @Composable
-fun SongList(songs: List<Song>, modifier: Modifier = Modifier) {
+fun SongList(
+    songs: List<Song>,
+    onSongClick: (Song) -> Unit,
+    modifier: Modifier = Modifier
+) {
     if (songs.isEmpty()) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text("No songs yet", style = MaterialTheme.typography.bodyLarge)
@@ -38,8 +75,9 @@ fun SongList(songs: List<Song>, modifier: Modifier = Modifier) {
             modifier = modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp)
         ) {
+            item { PlaylistHeader(songs.size) }
             items(songs, key = { it.id }) { song ->
-                SongRow(song)
+                SongRow(song, onClick = { onSongClick(song) })
             }
         }
     }

@@ -5,7 +5,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.milliseconds
 
 object PlaylistApi {
     private const val ENDPOINT = "https://as9ej0.mockapi.dog"
@@ -33,7 +33,7 @@ object PlaylistApi {
                 id = item.getInt("id"),
                 name = item.getString("name"),
                 artist = item.getString("artist"),
-                durationMs = item.getInt("durationMs").seconds,
+                durationMs = item.getInt("durationMs").milliseconds,
                 coverKey = item.getString("coverKey")
             )
         }

@@ -10,9 +10,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.playlist.PlaylistScreen
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.settings.SettingsScreen
+import com.nyp.scaffoldingapp.ui.settings.SettingsViewModel
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 
 /**
@@ -32,7 +34,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ScaffoldingTheme {
+            val settingsVm: SettingsViewModel = viewModel()
+            ScaffoldingTheme (darkTheme = settingsVm.darkMode) {
                 AppScaffold()
             }
         }
