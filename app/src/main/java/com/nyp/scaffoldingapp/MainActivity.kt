@@ -2,6 +2,7 @@ package com.nyp.scaffoldingapp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.annotation.DrawableRes
@@ -10,7 +11,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nyp.scaffoldingapp.ui.pages.playlist.PlaylistScreen
 import com.nyp.scaffoldingapp.ui.pages.*
+import com.nyp.scaffoldingapp.ui.pages.settings.SettingsScreen
+import com.nyp.scaffoldingapp.ui.pages.settings.SettingsViewModel
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import kotlin.time.Duration
 
@@ -23,14 +28,16 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE1("Page 1", R.drawable.ic_home),
     PAGE2("Search", R.drawable.ic_search),
     PAGE3("Details", R.drawable.ic_musicnote),
-    PAGE4("Page 4", R.drawable.ic_star)
+    PAGE4 ("Playlist", R.drawable.ic_star),
+    PAGE5 ("Settings", R.drawable.ic_star)
 }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ScaffoldingTheme {
+            val settingsVm: SettingsViewModel = viewModel()
+            ScaffoldingTheme (darkTheme = settingsVm.darkMode) {
                 AppScaffold()
             }
         }
@@ -86,7 +93,8 @@ fun AppScaffold() {
                 Tab.PAGE3 -> SongDetailPage(songId = selectedSongId,
                                             onBack = { selectedTab = previousTab } // Currently going back to search page only
                 )
-                Tab.PAGE4 -> Page4()
+                Tab.PAGE4 -> PlaylistScreen()
+                Tab.PAGE5 -> SettingsScreen()
             }
         }
     }
