@@ -68,7 +68,7 @@ fun AppScaffold() {
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
                 Tab.PAGE1 -> HomeScreen()
-                Tab.PAGE2 -> Page2()
+                Tab.PAGE2 -> StatsScreen()
                 Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> MockScreen()
             }

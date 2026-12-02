@@ -11,6 +11,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -367,22 +370,44 @@ private fun PlayerControls(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            TextButton(onClick = onPrevious, enabled = hasPrevious) { Text("⏮", fontSize = 28.sp) }
+        ){
 
-            Button(
-                onClick = onPlayPause,
-                shape = CircleShape,
-                contentPadding = PaddingValues(0.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
-                modifier = Modifier.size(72.dp)
-            ) {
-                Text(if (isPlaying) "⏸" else "▶", fontSize = 28.sp)
-            }
+            // The transport buttons are centered on their own. The heart sits at the right edge of the same Box, so it can't push them off-center.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    IconButton(onClick = onNext, enabled = hasNext) {
+                        Icon(Icons.Default.SkipPrevious, contentDescription = "Previous", modifier = Modifier.size(32.dp))
+                    }
 
-            TextButton(onClick = onNext, enabled = hasNext) { Text("⏭", fontSize = 28.sp) }
-            TextButton(onClick = onLike) {
-                Text(if (liked) "♥" else "♡", fontSize = 28.sp, color = Color(0xFFE53935))
+                    Button(
+                        onClick = onPlayPause,
+                        shape = CircleShape,
+                        contentPadding = PaddingValues(0.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
+                        modifier = Modifier.size(72.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = if (isPlaying) "Pause" else "Play",
+                            modifier = Modifier.size(40.dp)
+                        )
+                    }
+
+                    IconButton(onClick = onPrevious, enabled = hasPrevious) {
+                        Icon(Icons.Default.SkipNext, contentDescription = "Next", modifier = Modifier.size(32.dp))
+                    }
+                }
+
+                IconButton(onClick = onLike, modifier = Modifier.align(Alignment.CenterEnd)) {
+                    Icon(
+                        imageVector = if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                        contentDescription = if (liked) "Unlike" else "Like",
+                        tint = Color(0xFFE53935)
+                    )
+                }
             }
         }
     }
