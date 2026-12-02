@@ -1,4 +1,4 @@
-package com.nyp.scaffoldingapp.playlist
+package com.nyp.scaffoldingapp.ui.pages.playlist
 
 import kotlin.time.Duration
 

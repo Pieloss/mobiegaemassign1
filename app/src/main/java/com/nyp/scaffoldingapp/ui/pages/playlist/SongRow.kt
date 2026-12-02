@@ -1,9 +1,12 @@
-package com.nyp.scaffoldingapp.playlist
+package com.nyp.scaffoldingapp.ui.pages.playlist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import kotlin.time.Duration
@@ -12,7 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SongRow(song: Song, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SongRow(song: Song, isFavourite: Boolean,
+            onFavouriteClick: () -> Unit,
+            onClick: () -> Unit,
+            modifier: Modifier = Modifier
+) {
     Row(
         modifier = modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -48,6 +55,15 @@ fun SongRow(song: Song, onClick: () -> Unit, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
+        IconButton(onClick = onFavouriteClick) {
+            Icon(
+                imageVector = if (isFavourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                contentDescription = if (isFavourite) "Remove from favourites" else "Add to favourites",
+                tint = if (isFavourite) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-package com.nyp.scaffoldingapp.playlist
+package com.nyp.scaffoldingapp.ui.pages.playlist
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -45,15 +45,22 @@ fun PlaylistScreen(
             onTogglePlay = { vm.togglePlay() },
             onNext = { vm.next() },
             onPrevious = { vm.previous() },
-            modifier = modifier
+            modifier = modifier,
+            progressSeconds = vm.progressSeconds,
+            onSeek = { vm.seekTo(it) }
         )
     } else {
         when (val current = state) {
             is PlaylistUiState.Loading -> LoadingSkeleton(modifier)
             is PlaylistUiState.Ready -> SongList(
                 songs = current.songs,
+                favouriteIds = vm.favouriteIds,
+                sortOption = vm.sortOption,
+                onSortChange = { vm.setSort(it) },
+                onFavouriteClick = { vm.toggleFavourite(it) },
                 onSongClick = { vm.openSong(it) },
                 modifier = modifier
+
             )
             is PlaylistUiState.Failed -> ErrorView(current.message, { vm.load() }, modifier)
         }
@@ -63,9 +70,19 @@ fun PlaylistScreen(
 @Composable
 fun SongList(
     songs: List<Song>,
+    favouriteIds: Set<Int>,
+    sortOption: SortOption,
+    onSortChange: (SortOption) -> Unit,
+    onFavouriteClick: (Song) -> Unit,
     onSongClick: (Song) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val sortedSongs = when (sortOption) {
+        SortOption.DEFAULT -> songs
+        SortOption.NAME -> songs.sortedBy { it.name.uppercase() }
+        SortOption.DURATION -> songs.sortedBy { it.durationMs }
+    }
+
     if (songs.isEmpty()) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text("No songs yet", style = MaterialTheme.typography.bodyLarge)
@@ -76,8 +93,26 @@ fun SongList(
             contentPadding = PaddingValues(16.dp)
         ) {
             item { PlaylistHeader(songs.size) }
-            items(songs, key = { it.id }) { song ->
-                SongRow(song, onClick = { onSongClick(song) })
+            item {
+                Row(
+                    Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    SortOption.entries.forEach { option ->
+                        FilterChip(
+                            selected = option == sortOption,
+                            onClick = { onSortChange(option) },
+                            label = { Text(option.label) }
+                        )
+                    }
+                }
+            }
+            items(sortedSongs, key = { it.id }) { song ->
+                SongRow(song = song,
+                    isFavourite = song.id in favouriteIds,
+                    onFavouriteClick = { onFavouriteClick(song) },
+                    onClick = { onSongClick(song) }
+                )
             }
         }
     }

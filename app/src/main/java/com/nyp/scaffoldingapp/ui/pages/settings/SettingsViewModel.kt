@@ -1,4 +1,4 @@
-package com.nyp.scaffoldingapp.ui.settings
+package com.nyp.scaffoldingapp.ui.pages.settings
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -12,7 +12,7 @@ enum class AudioQuality(val label: String) {
 
 class SettingsViewModel : ViewModel() {
     var notifications by mutableStateOf(true)
-    var darkMode by mutableStateOf(false)
+    var darkMode by mutableStateOf(true)
     var crossfade by mutableFloatStateOf(0f)
     var quality by mutableStateOf(AudioQuality.NORMAL)
     var displayName by mutableStateOf("")
@@ -25,7 +25,7 @@ class SettingsViewModel : ViewModel() {
 
     fun resetToDefaults() {
         notifications = true
-        darkMode = false
+        darkMode = true
         crossfade = 0f
         quality = AudioQuality.NORMAL
         displayName = ""

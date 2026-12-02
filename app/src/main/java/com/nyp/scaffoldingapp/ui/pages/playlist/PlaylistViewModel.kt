@@ -1,7 +1,8 @@
-package com.nyp.scaffoldingapp.playlist
+package com.nyp.scaffoldingapp.ui.pages.playlist
 
 import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -11,6 +12,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.net.SocketTimeoutException
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+
+enum class SortOption(val label: String) {
+    DEFAULT("Default"), NAME("A-Z"), DURATION("Duration")
+}
 
 class PlaylistViewModel : ViewModel() {
 
@@ -41,29 +48,86 @@ class PlaylistViewModel : ViewModel() {
     var isPlaying by mutableStateOf(false)
         private set
 
+    var favouriteIds by mutableStateOf(setOf<Int>())
+        private set
+
+    var progressSeconds by mutableFloatStateOf(0f)
+        private set
+
+    private var tickJob: Job? = null
+
+    var sortOption by mutableStateOf(SortOption.DEFAULT)
+        private set
+
     fun openSong(song: Song) {
         currentSong = song
         isPlaying = true
+        progressSeconds = 0f
+        startTicking()
     }
 
     fun closeSong() {
         currentSong = null
         isPlaying = false
+        stopTicking()
     }
 
     fun togglePlay() {
         isPlaying = !isPlaying
+        if (isPlaying) startTicking() else stopTicking()
     }
 
     fun next() {
         val songs = (state.value as? PlaylistUiState.Ready)?.songs ?: return
         val index = songs.indexOfFirst { it.id == currentSong?.id }
-        if (index != -1) currentSong = songs[(index + 1) % songs.size]
+        if (index != -1) {
+            currentSong = songs[(index + 1) % songs.size]
+            progressSeconds = 0f
+        }
     }
 
     fun previous() {
         val songs = (state.value as? PlaylistUiState.Ready)?.songs ?: return
         val index = songs.indexOfFirst { it.id == currentSong?.id }
-        if (index != -1) currentSong = songs[(index - 1 + songs.size) % songs.size]
+        if (index != -1) {
+            currentSong = songs[(index + 1) % songs.size]
+            progressSeconds = 0f
+        }
+    }
+
+    fun toggleFavourite(song: Song) {
+        favouriteIds = if (song.id in favouriteIds) {
+            favouriteIds - song.id
+        } else {
+            favouriteIds + song.id
+        }
+    }
+
+    fun seekTo(value: Float) {
+        progressSeconds = value
+    }
+
+    private fun startTicking() {
+        tickJob?.cancel()
+        tickJob = viewModelScope.launch {
+            while (true) {
+                delay(1000)
+                val song = currentSong ?: break
+                if (progressSeconds + 1f >= song.durationMs.inWholeSeconds) {
+                    next()
+                } else {
+                    progressSeconds += 1f
+                }
+            }
+        }
+    }
+
+    private fun stopTicking() {
+        tickJob?.cancel()
+        tickJob = null
+    }
+
+    fun setSort(option: SortOption) {
+        sortOption = option
     }
 }

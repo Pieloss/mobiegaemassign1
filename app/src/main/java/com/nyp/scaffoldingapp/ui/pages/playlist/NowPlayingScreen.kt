@@ -1,4 +1,4 @@
-package com.nyp.scaffoldingapp.playlist
+package com.nyp.scaffoldingapp.ui.pages.playlist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun NowPlayingScreen(
@@ -23,7 +24,9 @@ fun NowPlayingScreen(
     onTogglePlay: () -> Unit,
     onNext: () -> Unit,
     onPrevious: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    progressSeconds: Float,
+    onSeek: (Float) -> Unit
 ) {
     Column(
         modifier = modifier.fillMaxSize().padding(24.dp),
@@ -63,6 +66,29 @@ fun NowPlayingScreen(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
+
+        Spacer(Modifier.height(24.dp))
+
+        val totalSeconds = song.durationMs.inWholeSeconds.toFloat().coerceAtLeast(1f)
+
+        Slider(
+            value = progressSeconds.coerceIn(0f, totalSeconds),
+            onValueChange = onSeek,
+            valueRange = 0f..totalSeconds,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                progressSeconds.toInt().seconds.format(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                song.durationMs.format(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Spacer(Modifier.height(32.dp))
 
