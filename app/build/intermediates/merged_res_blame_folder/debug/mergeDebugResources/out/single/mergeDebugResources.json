@@ -1,59 +1,71 @@
 [
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-mdpi_ic_home.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-mdpi\\ic_home.png"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_cover_5.jpg.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable/cover_5.jpg"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxhdpi_ic_home.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxhdpi\\ic_home.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable_ic_launcher_background.xml.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable\\ic_launcher_background.xml"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_email.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_email.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/raw_audio_5.mp3.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/raw/audio_5.mp3"
     },
     {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_arrowback.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_arrowback.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-hdpi_ic_home.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-hdpi\\ic_home.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_star.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_star.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/xml_data_extraction_rules.xml.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-mdpi_ic_star.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-mdpi/ic_star.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_search.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_search.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-hdpi_ic_list.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-hdpi\\ic_list.png"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxxhdpi_ic_email.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxxhdpi\\ic_email.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_star.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_star.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_musicnote.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_musicnote.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxhdpi_ic_list.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxhdpi\\ic_list.png"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_search.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_search.png"
     },
     {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_star.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_star.png"
+    },
+    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_cover_2.jpg.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable/cover_2.jpg"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_email.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_email.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_musicnote.png.flat",
@@ -68,16 +80,12 @@
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_arrowback.png"
     },
     {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_search.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_search.png"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\xml_backup_rules.xml.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\xml\\backup_rules.xml"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-xxhdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-xxhdpi\\ic_launcher.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_pause.png.flat",
@@ -100,10 +108,6 @@
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_arrowback.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xhdpi_ic_list.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xhdpi\\ic_list.png"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_musicnote.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_musicnote.png"
     },
@@ -112,52 +116,28 @@
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_arrowback.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxxhdpi_ic_list.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxxhdpi\\ic_list.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable/ic_launcher_foreground.xml"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-mdpi_ic_play.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-mdpi/ic_play.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xhdpi_ic_star.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xhdpi\\ic_star.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-xhdpi/ic_launcher.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/raw_audio_4.mp3.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/raw/audio_4.mp3"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-xxxhdpi\\ic_launcher.webp"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxxhdpi_ic_star.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxxhdpi\\ic_star.png"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_cover_4.jpg.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable/cover_4.jpg"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-hdpi_ic_email.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-hdpi\\ic_email.png"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxhdpi_ic_email.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxhdpi\\ic_email.png"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-mdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-mdpi\\ic_launcher_round.webp"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_cover_1.jpg.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable/cover_1.jpg"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-xhdpi\\ic_launcher_round.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-mdpi_ic_musicnote.png.flat",
@@ -168,36 +148,28 @@
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_pause.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-xxhdpi\\ic_launcher_round.webp"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-mdpi_ic_list.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-mdpi\\ic_list.png"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-anydpi-v26\\ic_launcher.xml"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/raw_audio_7.mp3.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/raw/audio_7.mp3"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxxhdpi_ic_home.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxxhdpi\\ic_home.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-mdpi_ic_list.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-mdpi/ic_list.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xhdpi_ic_home.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xhdpi\\ic_home.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_list.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_list.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-xhdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-xhdpi\\ic_launcher.webp"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-xxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_home.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_home.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_list.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_list.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_play.png.flat",
@@ -208,40 +180,60 @@
         "source": "com.nyp.scaffoldingapp-main-49:/drawable/cover_3.jpg"
     },
     {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/raw_audio_3.mp3.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/raw/audio_3.mp3"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_list.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_list.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_musicnote.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_musicnote.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xxhdpi_ic_star.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xxhdpi\\ic_star.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_home.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_home.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-hdpi_ic_star.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-hdpi\\ic_star.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-mdpi_ic_email.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-mdpi/ic_email.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-xhdpi_ic_email.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-xhdpi\\ic_email.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/xml_backup_rules.xml.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-mdpi_ic_home.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-mdpi/ic_home.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxhdpi_ic_play.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxhdpi/ic_play.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-mdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-mdpi\\ic_launcher.webp"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-hdpi/ic_launcher.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_pause.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_pause.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_home.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_home.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_cover_7.jpg.flat",
@@ -252,40 +244,44 @@
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-mdpi/ic_search.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-mdpi_ic_star.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-mdpi\\ic_star.png"
-    },
-    {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_play.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_play.png"
-    },
-    {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-hdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-hdpi\\ic_launcher.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/raw_audio_6.mp3.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/raw/audio_6.mp3"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\xml_data_extraction_rules.xml.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\xml\\data_extraction_rules.xml"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xxxhdpi_ic_email.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xxxhdpi/ic_email.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable_ic_launcher_foreground.xml.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable\\ic_launcher_foreground.xml"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_email.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-hdpi/ic_email.png"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\mipmap-hdpi\\ic_launcher_round.webp"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_list.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_list.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_star.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_star.png"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/raw_audio_2.mp3.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/raw/audio_2.mp3"
     },
     {
-        "merged": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-debug-47:\\drawable-mdpi_ic_email.png.flat",
-        "source": "C:\\Users\\jagen\\.gradle\\daemon\\9.5.0\\com.nyp.scaffoldingapp-main-49:\\drawable-mdpi\\ic_email.png"
+        "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_home.png.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_home.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-xhdpi/ic_launcher_round.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-hdpi_ic_search.png.flat",
@@ -294,6 +290,10 @@
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable-xhdpi_ic_pause.png.flat",
         "source": "com.nyp.scaffoldingapp-main-49:/drawable-xhdpi/ic_pause.png"
+    },
+    {
+        "merged": "com.nyp.scaffoldingapp-debug-47:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.nyp.scaffoldingapp-main-49:/mipmap-mdpi/ic_launcher.webp"
     },
     {
         "merged": "com.nyp.scaffoldingapp-debug-47:/drawable_cover_6.jpg.flat",
