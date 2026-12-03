@@ -212,6 +212,27 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
             player.seekTo(seekMs)
         }
     }
+
+    private fun releaseMediaPlayer() {
+        playbackJob?.cancel()
+        playbackJob = null
+        mediaPlayer?.let { player ->
+            try {
+                if (player.isPlaying) {
+                    player.stop()
+                }
+            } catch (_: IllegalStateException) { // Ignore if it's already stopped or not prepared
+            } finally {
+                player.release()
+            }
+        }
+        mediaPlayer = null
+    }
+
+    override fun onCleared() {
+        super.onCleared() // Runs the parent class's onCleared
+        releaseMediaPlayer()
+    }
 }
 
 @Composable
