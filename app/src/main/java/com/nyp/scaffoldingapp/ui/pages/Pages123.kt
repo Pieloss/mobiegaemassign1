@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
  */
 
 @Composable
-fun Page1(modifier: Modifier = Modifier) = Placeholder("Page 1", modifier)
+fun Page1(modifier: Modifier = Modifier) = Placeholder("HomePage", modifier)
 
 @Composable
 fun Page2(modifier: Modifier = Modifier) = Placeholder("Page 2", modifier)

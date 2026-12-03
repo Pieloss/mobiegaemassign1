@@ -25,7 +25,7 @@ import kotlin.time.Duration
  */
 
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
-    PAGE1("Page 1", R.drawable.ic_home),
+    PAGE1("Homepage", R.drawable.ic_home),
     PAGE2("Search", R.drawable.ic_search),
     PAGE3("Details", R.drawable.ic_musicnote),
     PAGE4 ("Playlist", R.drawable.ic_star),
@@ -82,7 +82,7 @@ fun AppScaffold() {
         // the navigation bar.
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
-                Tab.PAGE1 -> Page1()
+                Tab.PAGE1 -> HomeScreen()
                 Tab.PAGE2 -> SearchPage(
                     onSongClick = {songId ->
                         selectedSongId = songId
