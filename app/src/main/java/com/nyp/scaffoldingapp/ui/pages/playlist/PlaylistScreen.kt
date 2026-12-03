@@ -1,23 +1,43 @@
 package com.nyp.scaffoldingapp.ui.pages.playlist
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun PlaylistHeader(songCount: Int, modifier: Modifier = Modifier) {
+fun PlaylistHeader(
+    title: String,
+    songCount: Int,
+    modifier: Modifier = Modifier
+) {
     Column(modifier.fillMaxWidth().padding(bottom = 16.dp)) {
-        Text("Your Playlist", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
         Text(
             "$songCount ${if (songCount == 1) "song" else "songs"}",
             style = MaterialTheme.typography.bodyMedium,
@@ -34,8 +54,8 @@ fun PlaylistScreen(
     val state by vm.state.collectAsState()
     val song = vm.currentSong
 
-    BackHandler(enabled = song != null) {
-        vm.closeSong()
+    BackHandler(enabled = song != null || vm.openPlaylistId != null) {
+        if (song != null) vm.closeSong() else vm.closePlaylist()
     }
 
     if (song != null) {
@@ -52,16 +72,24 @@ fun PlaylistScreen(
     } else {
         when (val current = state) {
             is PlaylistUiState.Loading -> LoadingSkeleton(modifier)
-            is PlaylistUiState.Ready -> SongList(
-                songs = current.songs,
-                favouriteIds = vm.favouriteIds,
-                sortOption = vm.sortOption,
-                onSortChange = { vm.setSort(it) },
-                onFavouriteClick = { vm.toggleFavourite(it) },
-                onSongClick = { vm.openSong(it) },
-                modifier = modifier
-
-            )
+            is PlaylistUiState.Ready -> {
+                val playlists = buildPlaylists(current.songs, vm.favouriteIds)
+                val open = playlists.firstOrNull { it.id == vm.openPlaylistId }
+                if (open == null) {
+                    PlaylistGrid(playlists, onPlaylistClick = { vm.openPlaylist(it.id) }, modifier = modifier)
+                } else {
+                    SongList(
+                        title = open.name,
+                        songs = open.songs,
+                        favouriteIds = vm.favouriteIds,
+                        sortOption = vm.sortOption,
+                        onSortChange = { vm.setSort(it) },
+                        onFavouriteClick = { vm.toggleFavourite(it) },
+                        onSongClick = { vm.openSong(it) },
+                        modifier = modifier
+                    )
+                }
+            }
             is PlaylistUiState.Failed -> ErrorView(current.message, { vm.load() }, modifier)
         }
     }
@@ -69,6 +97,7 @@ fun PlaylistScreen(
 
 @Composable
 fun SongList(
+    title: String,
     songs: List<Song>,
     favouriteIds: Set<Int>,
     sortOption: SortOption,
@@ -92,7 +121,7 @@ fun SongList(
             modifier = modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp)
         ) {
-            item { PlaylistHeader(songs.size) }
+            item { PlaylistHeader(title, songs.size) }
             item {
                 Row(
                     Modifier.fillMaxWidth().padding(bottom = 8.dp),
@@ -115,6 +144,67 @@ fun SongList(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun PlaylistGrid(
+    playlists: List<Playlist>,
+    onPlaylistClick: (Playlist) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Text("Your Library", style = MaterialTheme.typography.headlineMedium)
+        }
+        items(playlists, key = { it.id }) { playlist ->
+            PlaylistTile(playlist, onClick = { onPlaylistClick(playlist) })
+        }
+    }
+}
+
+@Composable
+fun PlaylistTile(playlist: Playlist, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.clickable(onClick = onClick)) {
+        val firstSong = playlist.songs.firstOrNull()
+        if (firstSong != null) {
+            Image(
+                painter = painterResource(coverFor(firstSong.id)),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(8.dp))
+            )
+        } else {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(8.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    playlist.name.firstOrNull()?.uppercase() ?: "?",
+                    style = MaterialTheme.typography.displayMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(playlist.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            "${playlist.songs.size} songs",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
