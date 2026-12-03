@@ -2,6 +2,7 @@ package com.nyp.scaffoldingapp.ui.pages
 
 import android.app.Application
 import android.media.MediaPlayer
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -215,6 +216,11 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
 
 @Composable
 fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, onBack: () -> Unit, vm: SongDetailViewModel = viewModel()) {
+    // Back handler
+    BackHandler(enabled = true) {
+        onBack()
+    }
+
     // If it's a different song, update song id (and to reset slider)
     if (songId != vm.currentSongId) {
         vm.updateCurrentSongId(songId)
@@ -227,7 +233,7 @@ fun SongDetailPage(modifier: Modifier = Modifier, songId: Int, onBack: () -> Uni
         val song = SongStore.songs.find { it.id == songId } ?: Song.EMPTY
 
         if (song.id == -1) {
-            NoSongMessage("Unable to show song details")
+            NoSongMessage("Unable to show song details.")
         }
         else {
             ShowSongDetails(song, onBack, vm = vm)
