@@ -59,6 +59,9 @@ class PlaylistViewModel : ViewModel() {
     var sortOption by mutableStateOf(SortOption.DEFAULT)
         private set
 
+    var openPlaylistId by mutableStateOf<String?>(null)
+        private set
+
     fun openSong(song: Song) {
         currentSong = song
         isPlaying = true
@@ -130,4 +133,8 @@ class PlaylistViewModel : ViewModel() {
     fun setSort(option: SortOption) {
         sortOption = option
     }
+
+    fun openPlaylist(id: String) { openPlaylistId = id }
+
+    fun closePlaylist() { openPlaylistId = null }
 }
