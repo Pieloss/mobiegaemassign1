@@ -1,5 +1,7 @@
 package com.nyp.scaffoldingapp.ui.pages.playlist
 
+import com.nyp.scaffoldingapp.Song
+
 data class Playlist(
     val id: String,
     val name: String,

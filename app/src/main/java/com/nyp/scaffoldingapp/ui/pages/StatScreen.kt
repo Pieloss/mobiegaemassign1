@@ -24,6 +24,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.math.roundToInt
+import com.nyp.scaffoldingapp.Mood
+import com.nyp.scaffoldingapp.Song
+import com.nyp.scaffoldingapp.ui.UiState
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.nyp.scaffoldingapp.ListeningStats
 
 // ---------- The screen: a "Wrapped" for the moods the user has picked ----------
 
@@ -53,13 +60,17 @@ fun StatsScreen(modifier: Modifier = Modifier, vm: HomeViewModel = viewModel()) 
             fontWeight = FontWeight.Bold
         )
 
-        if (topMood == null) {
+        val hasAnything = topMood != null || ListeningStats.totalSeconds > 0
+
+        if (!hasAnything) {
             EmptyStats()
         } else {
-            TopMoodCard(topMood, picks = counts[topMood] ?: 0, started = started)
+            if (topMood != null) {
+                TopMoodCard(topMood, picks = counts[topMood] ?: 0, started = started)
+            }
 
             val checkIns by animateIntAsState(if (started) history.size else 0, tween(600), label = "checkIns")
-            val listenSec by animateIntAsState(if (started) vm.totalListenSec else 0, tween(600), label = "listen")
+            val listenSec by animateIntAsState(if (started) ListeningStats.totalSeconds else 0, tween(600), label = "listen")
             val liked by animateIntAsState(if (started) likedSongs.size else 0, tween(600), label = "liked")
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -68,7 +79,11 @@ fun StatsScreen(modifier: Modifier = Modifier, vm: HomeViewModel = viewModel()) 
                 StatCard("Liked", "$liked", Modifier.weight(1f))
             }
 
-            MoodBreakdown(counts, total = history.size, started = started)
+            TopListens()
+
+            if (topMood != null) {
+                MoodBreakdown(counts, total = history.size, started = started)
+            }
         }
 
         LikedSongs(likedSongs)
@@ -205,21 +220,25 @@ private fun LikedSongs(songs: List<Song>) {
             if (songs.isEmpty()) {
                 Text("Tap the heart on a song and it will show up here.")
             } else {
-                // A plain forEach, not a LazyColumn: this page already scrolls, and a lazy list
-                // inside a scrolling Column crashes.
+                // A plain forEach, not a LazyColumn this page already scrolls, and a lazy list inside a scrolling Column crashes.
                 songs.forEach { song ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Box(
-                            modifier = Modifier.size(44.dp).clip(CircleShape).background(song.mood.color),
+                            modifier = Modifier.size(44.dp).clip(CircleShape).background(song.mood?.color ?: MaterialTheme.colorScheme.primary),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("♪", color = Color.White, fontSize = 20.sp)
+                            Image(
+                                painter = painterResource(song.coverImage),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp))
+                            )
                         }
                         Column {
-                            Text(song.title, fontWeight = FontWeight.Bold)
+                            Text(song.name, fontWeight = FontWeight.Bold)
                             Text(song.artist, style = MaterialTheme.typography.bodySmall)
                         }
                     }
@@ -253,6 +272,63 @@ private fun EmptyStats() {
                 "Pick a mood on the Home page and play a few songs to build your Wrapped.",
                 textAlign = TextAlign.Center
             )
+        }
+    }
+}
+
+// ---------- Most listened songs and playlist across every page ----------
+
+@Composable
+private fun TopListens() {
+    val song = ListeningStats.topSong
+    val playlist = ListeningStats.topPlaylist
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text("Most listened", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+
+            if (song == null || playlist == null) {
+                Text("Play a song on any page to see your top song and playlist here.")
+            } else {
+                TopRow(
+                    lead = {
+                        Image(
+                            painter = painterResource(song.coverImage),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(8.dp))
+                        )
+                    },
+                    label = "Top song",
+                    title = song.name,
+                    detail = "${song.artist} · ${formatListening(ListeningStats.secondsFor(song.id))}"
+                )
+                TopRow(
+                    lead = { Text("📻", fontSize = 32.sp, modifier = Modifier.width(48.dp), textAlign = TextAlign.Center) },
+                    label = "Top playlist",
+                    title = playlist.name,
+                    detail = formatListening(playlist.seconds)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TopRow(lead: @Composable () -> Unit, label: String, title: String, detail: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        lead()
+        Column {
+            Text(label, style = MaterialTheme.typography.bodySmall)
+            Text(title, fontWeight = FontWeight.Bold)
+            Text(detail, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

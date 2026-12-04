@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.nyp.scaffoldingapp.Song
 
 @Composable
 fun SongRow(song: Song, isFavourite: Boolean,
@@ -28,7 +29,7 @@ fun SongRow(song: Song, isFavourite: Boolean,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
-            painter = painterResource(coverFor(song.id)),
+            painter = painterResource(song.coverImage),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -47,7 +48,7 @@ fun SongRow(song: Song, isFavourite: Boolean,
             )
         }
         Text(
-            song.durationMs.format(),
+            song.duration.format(),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

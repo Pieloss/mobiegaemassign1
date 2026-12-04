@@ -29,6 +29,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Calendar
+import com.nyp.scaffoldingapp.Mood
+import com.nyp.scaffoldingapp.Song
+import com.nyp.scaffoldingapp.ui.UiState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 
 // ---------- The screen: decides which view to show ----------
 
@@ -36,22 +43,33 @@ import java.util.Calendar
 fun HomeScreen(modifier: Modifier = Modifier, vm: HomeViewModel = viewModel()) {
     val state by vm.state.collectAsState()
     val mood = vm.selectedMood
+    var showStats by rememberSaveable { mutableStateOf(false) }
 
     // Back from a playlist returns to the mood picker. Back from the picker exits the app.
     BackHandler(enabled = mood != null) { vm.clearMood() }
+    // Declared last, so it takes priority: Back from stats returns to Home.
+    BackHandler(enabled = showStats) { showStats = false }
 
-    when (val current = state) {
-        is UiState.Loading -> QuadrantSkeleton(modifier)
-        is UiState.Failed -> ErrorView(current.message, onRetry = vm::load, modifier = modifier)
-        is UiState.Ready -> if (mood == null) {
-            MoodPicker(
-                history = vm.moodHistory,
-                onPick = vm::pickMood,
-                onSurprise = vm::surpriseMe,
-                modifier = modifier
-            )
-        } else {
-            PlaylistView(mood, vm, onBack = vm::clearMood, modifier = modifier)
+    if (showStats) {
+        Column(modifier.fillMaxSize()) {
+            TextButton(onClick = { showStats = false }) { Text("← Back") }
+            StatsScreen(modifier = Modifier.weight(1f), vm = vm)
+        }
+    } else {
+        when (val current = state) {
+            is UiState.Loading -> QuadrantSkeleton(modifier)
+            is UiState.Failed -> ErrorView(current.message, onRetry = vm::load, modifier = modifier)
+            is UiState.Ready -> if (mood == null) {
+                MoodPicker(
+                    history = vm.moodHistory,
+                    onPick = vm::pickMood,
+                    onSurprise = vm::surpriseMe,
+                    onOpenStats = { showStats = true },
+                    modifier = modifier
+                )
+            } else {
+                PlaylistView(mood, vm, onBack = vm::clearMood, modifier = modifier)
+            }
         }
     }
 }
@@ -106,6 +124,7 @@ fun MoodPicker(
     history: List<Mood>,
     onPick: (Mood) -> Unit,
     onSurprise: () -> Unit,
+    onOpenStats: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier.fillMaxSize()) {
@@ -129,11 +148,16 @@ fun MoodPicker(
             }
         }
 
-        Button(
-            onClick = onSurprise,
-            modifier = Modifier.fillMaxWidth().padding(12.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("🎲  Surprise me")
+            Button(onClick = onSurprise, modifier = Modifier.weight(1f)) {
+                Text("🎲  Surprise me")
+            }
+            OutlinedButton(onClick = onOpenStats, modifier = Modifier.weight(1f)) {
+                Text("📊  My Wrapped")
+            }
         }
     }
 }
@@ -311,17 +335,26 @@ private fun SongCard(song: Song, isPlaying: Boolean, modifier: Modifier = Modifi
     Card(
         modifier = modifier.fillMaxSize().padding(vertical = 24.dp),
         shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = song.mood.color)
+        colors = CardDefaults.cardColors(containerColor = song.mood?.color ?: MaterialTheme.colorScheme.primary)
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text("♪", fontSize = 96.sp, color = Color.White, modifier = Modifier.scale(noteScale))
+            Image(
+                painter = painterResource(song.coverImage),
+                contentDescription = "${song.name} cover art",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth(0.8f)
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(20.dp))
+                    .scale(noteScale)
+            )
             Spacer(Modifier.height(24.dp))
             Text(
-                song.title,
+                song.name,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,

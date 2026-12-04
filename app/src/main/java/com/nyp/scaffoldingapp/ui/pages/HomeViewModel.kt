@@ -10,44 +10,35 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import com.nyp.scaffoldingapp.AudioPlayer
+import com.nyp.scaffoldingapp.ListeningStats
+import com.nyp.scaffoldingapp.Mood
+import com.nyp.scaffoldingapp.Song
+import com.nyp.scaffoldingapp.SongStore
+import com.nyp.scaffoldingapp.ui.UiState
 
 private const val PLAYLIST_SIZE = 5
 private const val MAX_HISTORY = 50
-
-// Three outcomes for the song download: loading, done, or failed.
-sealed interface UiState {
-    object Loading : UiState
-    data class Ready(val songs: List<Song>) : UiState
-    data class Failed(val message: String) : UiState
-}
 
 class HomeViewModel : ViewModel() {
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
     val state: StateFlow<UiState> = _state
 
-    // ---------- Mood picking ----------
-    // Which mood the user tapped (null = still on the quadrant screen) and the playlist built for it.
-    // They live here, not in the screen, so they survive rotation and tab changes.
     var selectedMood by mutableStateOf<Mood?>(null)
         private set
     var playlist by mutableStateOf<List<Song>>(emptyList())
         private set
 
-    // ---------- Data your statistics screen can read (same ViewModel, same Activity) ----------
     var moodHistory by mutableStateOf<List<Mood>>(emptyList())   // every mood picked, oldest first
         private set
-    var likedIds by mutableStateOf<Set<Int>>(emptySet())         // ids of songs the user hearted
-        private set
-    var totalListenSec by mutableStateOf(0)                      // seconds of "playback" so far
-        private set
 
-    // The mood picked most often, or null if nothing has been picked yet.
+    val likedIds: Set<Int>
+        get() = ListeningStats.likedIds
+
+    //the mood picked most often or null if nothing has been picked yet
     val favoriteMood: Mood?
         get() = moodHistory.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
 
-    // ---------- Playback (simulated: a timer, no sound) ----------
-    // currentIndex / isPlaying / positionSec are all a real player would need to report,
-    // so swapping in MediaPlayer later only means replacing startTicking().
     var currentIndex by mutableStateOf(0)
         private set
     var isPlaying by mutableStateOf(false)
@@ -65,14 +56,13 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch {
             _state.value = UiState.Loading
             try {
-                _state.value = UiState.Ready(SongApi.fetchSongs())
+                _state.value = UiState.Ready(SongStore.load())
             } catch (e: Exception) {
                 _state.value = UiState.Failed("Could not load songs. Check your connection and try again.")
             }
         }
     }
 
-    // Songs are downloaded once. Picking a mood just filters them locally and keeps a few.
     fun pickMood(mood: Mood) {
         val ready = _state.value as? UiState.Ready ?: return
         stopPlayback()
@@ -82,7 +72,6 @@ class HomeViewModel : ViewModel() {
         moodHistory = (moodHistory + mood).takeLast(MAX_HISTORY)
     }
 
-    // Picks a random mood that actually has songs, then behaves exactly like a normal tap.
     fun surpriseMe() {
         val ready = _state.value as? UiState.Ready ?: return
         val options = Mood.entries.filter { mood -> ready.songs.any { it.mood == mood } }
@@ -96,13 +85,20 @@ class HomeViewModel : ViewModel() {
         currentIndex = 0
     }
 
-    // ---------- Playback controls ----------
+    //if another page starts playing then Home stops itself (timer and button included)
+    private fun claimAudio() = AudioPlayer.claim(this) {
+        isPlaying = false
+        tickJob?.cancel()
+        AudioPlayer.stop()
+    }
 
-    // The pager tells us which song is showing. Moving to another song restarts the bar.
+    //the pager tells us which song is showing and moving to another song restarts the bar and the sound
     fun selectSong(index: Int) {
         if (index == currentIndex || index !in playlist.indices) return
         currentIndex = index
         positionSec = 0
+        val song = currentSong ?: return
+        if (isPlaying) AudioPlayer.play(song, 0L, fade = true)
     }
 
     fun togglePlay() {
@@ -110,9 +106,12 @@ class HomeViewModel : ViewModel() {
         if (isPlaying) {
             isPlaying = false
             tickJob?.cancel()
+            AudioPlayer.pause()
         } else {
-            if (positionSec >= song.durationSec) positionSec = 0   // finished last time: start over
+            if (positionSec >= song.durationSec) positionSec = 0//start over if finished
             isPlaying = true
+            claimAudio()
+            AudioPlayer.play(song, positionSec * 1000L)
             startTicking()
         }
     }
@@ -120,13 +119,12 @@ class HomeViewModel : ViewModel() {
     fun seekTo(sec: Int) {
         val song = currentSong ?: return
         positionSec = sec.coerceIn(0, song.durationSec)
+        if (isPlaying) AudioPlayer.play(song, positionSec * 1000L)
     }
 
-    fun toggleLike(songId: Int) {
-        likedIds = if (songId in likedIds) likedIds - songId else likedIds + songId
-    }
+    fun toggleLike(songId: Int) = ListeningStats.toggleLike(songId)
 
-    // Once per second: move the bar forward, count listening time, stop at the end of the song.
+    //once per second move the bar forward then report the listening and stop at the end of the song
     private fun startTicking() {
         tickJob?.cancel()
         tickJob = viewModelScope.launch {
@@ -134,10 +132,11 @@ class HomeViewModel : ViewModel() {
                 delay(1000)
                 val song = currentSong ?: break
                 positionSec += 1
-                totalListenSec += 1
+                ListeningStats.addListen(song.id, "${selectedMood?.label ?: "Mood"} mix")
                 if (positionSec >= song.durationSec) {
                     positionSec = song.durationSec
                     isPlaying = false
+                    AudioPlayer.stop()
                     break
                 }
             }
@@ -145,6 +144,7 @@ class HomeViewModel : ViewModel() {
     }
 
     private fun stopPlayback() {
+        if (isPlaying) AudioPlayer.stop()//only silence the player if Home was playing
         tickJob?.cancel()
         tickJob = null
         isPlaying = false

@@ -35,8 +35,12 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AudioPlayer.init(applicationContext)
         setContent {
             val settingsVm: SettingsViewModel = viewModel()
+            LaunchedEffect(settingsVm.crossfade) {
+                AudioPlayer.crossfadeSec = settingsVm.crossfade.toInt()
+            }
             ScaffoldingTheme (darkTheme = settingsVm.darkMode) {
                 AppScaffold()
             }

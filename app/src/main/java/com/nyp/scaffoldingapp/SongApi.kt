@@ -9,7 +9,7 @@ import java.net.URL
 import kotlin.time.Duration.Companion.milliseconds
 
 object SongApi {
-    private const val ENDPOINT = "https://as9ej0.mockapi.dog/"
+    private const val ENDPOINT = "https://wph35d.mockapi.dog/"
     private const val TIMEOUT_MS = 10_000
 
     // Main-safe: switches to the IO thread itself, so it can be called from anywhere.
@@ -52,7 +52,8 @@ object SongApi {
                     artist = item.getString("artist"),
                     duration = item.getLong("durationMs").milliseconds,
                     coverImage = coverResForKey(item.getString("coverKey")),
-                    audioKey = audioResForKey(item.getString("audioKey"))
+                    audioKey = audioResForKey(item.getString("audioKey")),
+                    mood = Mood.fromApi(item.optString("mood"))
                 )
 
             )

@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.time.Duration.Companion.seconds
+import com.nyp.scaffoldingapp.Song
 
 @Composable
 fun NowPlayingScreen(
@@ -37,7 +38,7 @@ fun NowPlayingScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Image(
-            painter = painterResource(coverFor(song.id)),
+            painter = painterResource(song.coverImage),
             contentDescription = "Cover art for ${song.name}",
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -65,7 +66,7 @@ fun NowPlayingScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        val totalSeconds = song.durationMs.inWholeSeconds.toFloat().coerceAtLeast(1f)
+        val totalSeconds = song.duration.inWholeSeconds.toFloat().coerceAtLeast(1f)
 
         Slider(
             value = progressSeconds.coerceIn(0f, totalSeconds),
@@ -80,7 +81,7 @@ fun NowPlayingScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                song.durationMs.format(),
+                song.duration.format(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

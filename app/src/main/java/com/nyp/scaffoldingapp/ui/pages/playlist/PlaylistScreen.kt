@@ -24,6 +24,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nyp.scaffoldingapp.ui.UiState
+import com.nyp.scaffoldingapp.Song
 
 @Composable
 fun PlaylistHeader(
@@ -71,8 +73,8 @@ fun PlaylistScreen(
         )
     } else {
         when (val current = state) {
-            is PlaylistUiState.Loading -> LoadingSkeleton(modifier)
-            is PlaylistUiState.Ready -> {
+            is UiState.Loading -> LoadingSkeleton(modifier)
+            is UiState.Ready -> {
                 val playlists = buildPlaylists(current.songs, vm.favouriteIds)
                 val open = playlists.firstOrNull { it.id == vm.openPlaylistId }
                 if (open == null) {
@@ -90,7 +92,7 @@ fun PlaylistScreen(
                     )
                 }
             }
-            is PlaylistUiState.Failed -> ErrorView(current.message, { vm.load() }, modifier)
+            is UiState.Failed -> ErrorView(current.message, { vm.load() }, modifier)
         }
     }
 }
@@ -109,7 +111,7 @@ fun SongList(
     val sortedSongs = when (sortOption) {
         SortOption.DEFAULT -> songs
         SortOption.NAME -> songs.sortedBy { it.name.uppercase() }
-        SortOption.DURATION -> songs.sortedBy { it.durationMs }
+        SortOption.DURATION -> songs.sortedBy { it.duration }
     }
 
     if (songs.isEmpty()) {
@@ -175,7 +177,7 @@ fun PlaylistTile(playlist: Playlist, onClick: () -> Unit, modifier: Modifier = M
         val firstSong = playlist.songs.firstOrNull()
         if (firstSong != null) {
             Image(
-                painter = painterResource(coverFor(firstSong.id)),
+                painter = painterResource(firstSong.coverImage),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

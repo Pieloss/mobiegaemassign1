@@ -56,10 +56,19 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import com.nyp.scaffoldingapp.AudioPlayer
+import com.nyp.scaffoldingapp.ListeningStats
 
 // Using AndroidViewModel because context is needed for the media player
 class SongDetailViewModel(application: Application) : AndroidViewModel(application) {
     private var playbackJob: Job? = null // To track the coroutine for cancelling
+
+    // If Home or Playlist starts playing then details pauses itself
+    private fun claimAudio() = AudioPlayer.claim(this) {
+        isPlaying = false
+        playbackJob?.cancel()
+        mediaPlayer?.pause()
+    }
 
     var sliderPosition by mutableFloatStateOf(0f)
         private set
@@ -73,8 +82,12 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
 
     fun togglePauseButtonStatus() {
         isPlaying = !isPlaying
-        if (isPlaying) mediaPlayer?.start() // Resume
-        else mediaPlayer?.pause() // Pause
+        if (isPlaying) {
+            claimAudio()
+            mediaPlayer?.start()
+        } else {
+            mediaPlayer?.pause()
+        }
         updatePlaybackTimer()
     }
 
@@ -116,6 +129,8 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     private var elapsedMs = 0L // For the song duration
+
+    private var listenMsPending = 0L
     private var mediaPlayer : MediaPlayer? = null
 
     private fun updatePlaybackTimer() {
@@ -135,10 +150,13 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
                     elapsedMs += tickMs
                 }
 
-                // If the elapsed time has reached the song's duration, song has ended
-                if (elapsedMs >= totalMs) {
-                    endSong()
-                    break
+                if (mediaPlayer?.isPlaying == true) {
+                    elapsedMs += tickMs
+                    listenMsPending += tickMs
+                    if (listenMsPending >= 1000L) {
+                        ListeningStats.addListen(song.id, "Search")
+                        listenMsPending -= 1000L
+                    }
                 }
 
                 sliderPosition = (elapsedMs.toFloat() / totalMs.toFloat()).coerceIn(0f, 1f) // Update slider
@@ -156,6 +174,7 @@ class SongDetailViewModel(application: Application) : AndroidViewModel(applicati
 
     fun loadAudioForSong(song: Song) {
         // Stop media player and reset variables
+        claimAudio()      //silence Home and playlist so only one thing plays
         isPlaying = false
         mediaPlayer?.stop()
         mediaPlayer?.release()
