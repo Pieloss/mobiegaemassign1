@@ -29,7 +29,7 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE2("Search", R.drawable.ic_search),
     PAGE3("Details", R.drawable.ic_musicnote),
     PAGE4 ("Playlist", R.drawable.ic_star),
-    PAGE5 ("Settings", R.drawable.ic_star)
+    PAGE5 ("Settings", R.drawable.ic_list)
 }
 
 class MainActivity : ComponentActivity() {
